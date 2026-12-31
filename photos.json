@@ -1,5 +1,30 @@
 [
  {
+  "src": "hunza_31d",
+  "cap": "Road workers clearing a link road, Hunza",
+  "date": "31 Dec",
+  "for": [
+   "All district roads",
+   "Hunza district"
+  ]
+ },
+ {
+  "src": "misgar_31",
+  "cap": "C&W road workers on Misgar road, Hunza",
+  "date": "31 Dec",
+  "for": [
+   "Misgar"
+  ]
+ },
+ {
+  "src": "mash_31",
+  "cap": "Tractor blade working from Haldi to Thagas, Ghanche",
+  "date": "31 Dec",
+  "for": [
+   "Mashabrum"
+  ]
+ },
+ {
   "src": "hunza_31a",
   "cap": "Wheel loader clearing snow, Hunza",
   "date": "31 Dec",

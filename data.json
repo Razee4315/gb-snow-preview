@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:40:00+05:00",
+ "updated": "2026-12-31T12:44:00+05:00",
  "headline": "KKH is open. Jaglot–Skardu Road is blocked at Basho and Astak.",
  "kpis": [
   [
@@ -40,8 +40,8 @@
    "district": "Major highways",
    "name": "Karakoram Highway, Gilgit to Khunjerab",
    "status": "open",
-   "detail": "Open. Avoid unnecessary travel towards Khunjerab because of snow.",
-   "asof": "31 Dec, 7:00 AM",
+   "detail": "Open, but slippery. Heavy vehicles are stopped in Hunza until snow removal is complete. Machinery clearing snow at Gulmit and Passu.",
+   "asof": "31 Dec, 12:00 PM",
    "line": "kkh_u",
    "over": [
     "Gilgit",
@@ -226,8 +226,8 @@
    "district": "Hunza",
    "name": "All district roads",
    "status": "open",
-   "detail": "All roads reported open on 30 December. Road restoration and snow clearance continuing on 31 December under the supervision of the Assistant Commissioner.",
-   "asof": "31 Dec, 11:14 AM",
+   "detail": "Traffic is moving, but roads are slippery. Heavy vehicles are stopped until snow removal is complete. Machinery and labour working on main and link roads.",
+   "asof": "31 Dec, 12:06 PM",
    "lat": 36.3,
    "lon": 74.66
   },
@@ -245,8 +245,8 @@
    "district": "Hunza",
    "name": "Misgar road",
    "status": "open",
-   "detail": "All district roads reported open.",
-   "asof": "30 Dec, 8:31 PM",
+   "detail": "Open. C&W staff mobilized. No fresh snowfall in Misgar Valley.",
+   "asof": "31 Dec, 12:06 PM",
    "lat": 36.785,
    "lon": 74.765,
    "line": "misgar"
@@ -626,8 +626,8 @@
    "district": "Ghanche",
    "name": "Siachen Road, Ghuwari to Khaplu",
    "status": "working",
-   "detail": "Clearance towards Chumdu Bridge planned from first light on 31 December.",
-   "asof": "30 Dec",
+   "detail": "Work started from Ghuwari onwards. GBDMA dozer engaged.",
+   "asof": "31 Dec, 12:14 PM",
    "line": "siachen2"
   },
   {
@@ -642,8 +642,8 @@
    "district": "Ghanche",
    "name": "Mashabrum Road, Haldi onwards",
    "status": "working",
-   "detail": "Clearance planned on 31 December.",
-   "asof": "30 Dec",
+   "detail": "Clearance in progress from Haldi to Thagas with GBDMA tractor blade and C&W teams.",
+   "asof": "31 Dec, 11:44 AM",
    "line": "mash2"
   },
   {
@@ -919,7 +919,7 @@
    "4 to 5 in"
   ]
  ],
- "snow_note": "Depth reported up to 27 December. Bars show the upper figure of each range.",
+ "snow_note": "Depth reported up to 27 December. Bars show the upper figure of each range. On 31 December, Hunza reported 1 to 2 inches of new snow at Aliabad and 4 to 5 inches at Gulmit and upper areas.",
  "weather": {
   "issued": "PMD, 30 December, 5:30 PM",
   "text": "Very cold and partly cloudy on Thursday, with light rain or snow at isolated places. Snow is forecast on Friday and Saturday, 1 and 2 January, continuing on Sunday at Skardu, Astore and Babusar.",
@@ -1016,8 +1016,8 @@
   [
    "Ghanche",
    [
-    "GBDMA wheel dozer and C&W tractor engaged on Siachen Road.",
-    "Tractor blade working on Mashabrum Road.",
+    "Clearance started from Ghuwari onwards on Siachen Road with GBDMA dozer.",
+    "Clearance in progress from Haldi to Thagas on Mashabrum Road.",
     "Light snowfall started at Khaplu on 31 December."
    ]
   ],
@@ -1038,7 +1038,9 @@
   [
    "Hunza",
    [
-    "Snow clearance and road restoration continuing on 31 December, supervised by the Assistant Commissioner.",
+    "FWO, GBDMA and C&W machinery clearing snow on 31 December, with labour and local volunteers on village roads.",
+    "Traffic plan in place. Heavy vehicles stopped until snow removal is complete.",
+    "DC Hunza and AD GBDMA travelling to Sost to monitor the clearance.",
     "140 heaters and 360 blankets handed over for Chapursan earthquake affectees."
    ]
   ],
@@ -1075,6 +1077,7 @@
  ],
  "advice": [
   "Avoid all unnecessary travel on Jaglot–Skardu Road.",
+  "Heavy vehicles should not travel to Hunza until snow removal is complete.",
   "Do not travel at night or early in the morning.",
   "Do not stop near slide areas or try to cross debris.",
   "Carry snow chains, warm clothes, food and water."

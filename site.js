@@ -130,17 +130,19 @@ function machinesOn(road) {
 }
 function roadCard(r) {
   const s = rs(r);
-  return `<article class="card"><div class="h"><h3>${E(r.name)}</h3><span class="st ${s}">${lb(r)}</span></div>${steps(ORDER.indexOf(s) + 1, s)}
-<p>${E(r.detail)}</p>${r.eta ? `<p class="eta">Expected time: ${E(r.eta)}</p>` : ''}${machinesOn(r.name)}${pics(r.name)}<div class="ft">${by(r.district, r.asof)}${r.line || placed(r) ? onMap('road', r.name) : ''}</div></article>`;
+  const photos = findPhotos(r.name).map(x => x[1]);
+  return `<article class="road"><div><h3>${E(r.name)}</h3>${by(r.district, r.asof)}</div><div><span class="st tag ${s}">${lb(r)}</span>${steps(ORDER.indexOf(s) + 1, s)}</div>
+<div class="tx"><p>${E(r.detail)}</p>${r.eta ? `<p class="eta">Expected time: ${E(r.eta)}</p>` : ''}${machinesOn(r.name)}</div>
+<div class="do2">${r.line || placed(r) ? onMap('road', r.name) : ''}${photos.length ? `<button class="linkb" data-ps="${photos}">Photos</button>` : ''}</div></article>`;
 }
 function incidentCard(x) {
   const s = is(x);
   return `<article class="card"><div class="h">${icon(x.type, s)}<div><h3>${E(x.title)}</h3><div class="by"><span>${E(x.place)}</span> ${districtLink(x.district)} <span>${E(x.when)}</span></div></div></div>
-${steps({ Reported: 1, Responding: 2, Closed: 3 }[s], s)}<span class="st ${s}">${IS[s]}</span><p>${E(x.detail)}</p><p>${E(x.response)}</p>${pics(x.title + ' ' + x.place)}${placed(x) ? `<div class="ft">${onMap('incident', x.title)}</div>` : ''}</article>`;
+${steps({ Reported: 1, Responding: 2, Closed: 3 }[s], s)}<span class="st tag ${s}">${IS[s]}</span><div><h4>What happened</h4><p>${E(x.detail)}</p></div><div><h4>What is being done</h4><p>${E(x.response)}</p></div>${pics(x.title + ' ' + x.place)}${placed(x) ? `<div class="ft">${onMap('incident', x.title)}</div>` : ''}</article>`;
 }
 function powerCard(p) {
   const s = rs(p);
-  return `<article class="card"><div class="h"><h3>${E(p.name)}</h3></div><span class="st ${s}">${PN[s]}</span><p>${E(p.detail)}</p>${pics(p.name)}<div class="ft">${by(p.district, p.asof)}${placed(p) ? onMap('power', p.name) : ''}</div></article>`;
+  return `<article class="card"><h3>${E(p.name)}</h3><span class="st tag ${s}">${PN[s]}</span><p>${E(p.detail)}</p>${pics(p.name)}<div class="ft">${by(p.district, p.asof)}${placed(p) ? onMap('power', p.name) : ''}</div></article>`;
 }
 function officeCard(x, link = true) {
   const row = (label, n) => (n ? `<div><span>${label}</span>${tel(n)}</div>` : '');
@@ -290,9 +292,9 @@ function events() {
   document.addEventListener('click', async e => {
     const t = e.target, b = t.closest?.('button, dialog');
     if (!b) return;
-    if (b.dataset.p) {
-      shown = [...b.parentElement.querySelectorAll('[data-p]')].map(x => +x.dataset.p);
-      at = shown.indexOf(+b.dataset.p);
+    if (b.dataset.p || b.dataset.ps) {
+      shown = b.dataset.ps ? b.dataset.ps.split(',').map(Number) : [...b.parentElement.querySelectorAll('[data-p]')].map(x => +x.dataset.p);
+      at = b.dataset.ps ? 0 : shown.indexOf(+b.dataset.p);
       showPhoto();
     } else if ('find' in b.dataset) openFind();
     else if ('menu' in b.dataset) $('menu').showModal();

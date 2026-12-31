@@ -95,3 +95,7 @@
   .mp svg { width: 18px; height: 12px; }
   .dl { font-size: 12px; }
 }
+.side .st { font-size: 15px; }
+#inc .m, .cnt { font-size: 15px; }
+#inc .ic { width: 34px; height: 34px; }
+#inc .ic svg { width: 18px; height: 18px; }

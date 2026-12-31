@@ -18,20 +18,21 @@
   <div id="tout" aria-live="polite"></div>
 </section>
 
-<nav class="routes" id="rt" aria-label="Main routes"></nav>
-<div id="kpi"></div>
-
-<div class="wrap two">
+<div class="band"><div class="wrap two">
   <section>
     <div class="hd"><h2>Main highways</h2><a class="more" href="map.html">Open the full map</a></div>
     <div class="mini" id="mini"></div>
     <div class="key"><span class="st blocked">Closed</span><span class="st working">In progress</span><span class="st open">Open</span></div>
   </section>
-  <section>
-    <div class="hd"><h2>Find your district</h2><a class="more" id="allr" href="roads.html"></a></div>
-    <ul class="rows" id="ds"></ul>
-  </section>
-</div>
+  <nav class="routes" id="rt" aria-label="Main routes"></nav>
+</div></div>
+
+<section class="wrap">
+  <div class="hd"><h2>Find your district</h2><a class="more" id="allr" href="roads.html"></a></div>
+  <ul class="rows cols" id="ds"></ul>
+</section>
+
+<section class="band"><div class="wrap"><div class="hd"><h2>Position at a glance</h2></div><div id="kpi"></div></div></section>
 
 <div class="ad"><div class="wrap"><section><h2>Travel advice</h2><ul id="adv"></ul></section><section><h2>Emergency contacts</h2><ul class="call" id="con"></ul></section></div></div>
 
@@ -40,10 +41,10 @@
   <div class="rg" id="inc"></div>
 </section>
 
-<section class="wrap">
+<section class="band"><div class="wrap">
   <div class="hd"><h2>Weather forecast</h2><a class="more" href="weather.html">See the forecast for each place</a></div>
   <div class="two"><div><p id="wt" style="margin-bottom:10px"></p><p class="m" id="wi"></p></div><div class="days" id="wd"></div></div>
-</section>
+</div></section>
 
 <section class="wrap">
   <div class="hd"><h2>Work in progress, photos from the field</h2><a class="more" id="allp" href="photos.html"></a></div>
@@ -94,7 +95,7 @@ start(() => {
   $('allr').textContent = `See all ${D.roads.length} roads`;
   $('adv').innerHTML = D.advice.map(x => `<li>${E(x)}</li>`).join('');
   $('con').innerHTML = callList();
-  $('inc').innerHTML = act.slice(0, 4).map(incidentCard).join('') || '<p>No active incidents.</p>';
+  $('inc').innerHTML = act.slice(0, 3).map(incidentCard).join('') || '<p>No active incidents.</p>';
   $('alli').textContent = `See all ${D.incidents.length} incidents`;
   $('wt').textContent = D.weather.text;
   $('wi').textContent = 'Source: ' + D.weather.issued + '.';

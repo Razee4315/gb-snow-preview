@@ -26,13 +26,13 @@ function show() {
   $('dmap').hidden = !d;
   $('name').textContent = d ? 'District ' + d : 'Your district';
   document.title = $('name').textContent;
-  if (!d) return ($('body').innerHTML = `<ul class="rows">${districtRows()}</ul>`);
+  if (!d) return ($('body').innerHTML = `<ul class="rows cols">${districtRows()}</ul>`);
   $('dmap').href = to('map.html', { d });
   const roads = D.roads.filter(r => inD(r, d)).sort((a, b) => ORDER.indexOf(rs(a)) - ORDER.indexOf(rs(b))), inc = D.incidents.filter(x => inD(x, d));
   $('sum').textContent = `${inc.filter(active).length} active incidents, ${roads.filter(r => rs(r) === 'open').length} of ${roads.length} roads open, including highways`;
   const office = D.directory?.divisions.flatMap(v => v.districts).find(x => x.district === d), resp = D.response.find(r => r[0] === d), m = machinery().find(x => x.district === d);
   const rows = D.weather.rows.filter(r => (NEAR[d] || [d]).includes(r[0])), days = D.weather.days;
-  $('body').innerHTML = part('Roads', grid(roads.map(roadCard)))
+  $('body').innerHTML = part('Roads', roads.map(roadCard).join(''))
     + part('Incidents', grid(inc.map(incidentCard)))
     + part('Contact numbers', office ? grid([officeCard(office, false)]) : '', '<a class="more" href="contacts.html">See all contact numbers</a>')
     + part('Weather', `<div class="wn" id="wn"></div>` + (rows.length ? `<table class="fc" style="margin-top:16px"><thead><tr><th>Place</th><th>Lowest °C</th>${days.map(x => `<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th>${E(r[0])}</th><td><b>${E(r[1]).replace('-', '−')}</b></td>${days.map((x, i) => `<td>${sky(r[i + 2])}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''), '<a class="more" href="weather.html">See the forecast for each place</a>')

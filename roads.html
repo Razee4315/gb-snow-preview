@@ -40,7 +40,7 @@ function list() {
   $('rn').textContent = `${a.length} roads`;
   $('roads').innerHTML = [['blocked', 'Closed roads'], ['working', 'Roads with work in progress'], ['open', 'Open roads']].map(([s, t]) => {
     const g = a.filter(r => rs(r) === s);
-    return g.length ? `<section class="blk"><div class="hd"><h2>${t}</h2><span class="m">${g.length} roads</span></div><div class="rg">${g.map(roadCard).join('')}</div></section>` : '';
+    return g.length ? `<section class="blk"><div class="hd"><h2>${t}</h2><span class="m">${g.length} roads</span></div>${g.map(roadCard).join('')}</section>` : '';
   }).join('') || '<div class="empty"><p>No road matches.</p><button id="clr">Show all roads</button></div>';
   $('bd').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === f.d));
   keep(f);

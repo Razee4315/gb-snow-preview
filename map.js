@@ -7,13 +7,17 @@ let marks = {}, poly = {}, layers = {}, spots = {}, labels = [], movers = [], by
 const SMALL = innerWidth < 761;
 
 /* Layers that are on when somebody opens the map for the first time. Their own choice is remembered after that. */
-const FIRST = ['roads', 'inc'];
+const FIRST = ['dist', 'roads', 'inc'];
 let on = FIRST;
 try { on = JSON.parse(GB.get('gblay')) || FIRST; } catch (e) {}
 
 /* Places for PMD temperatures, used when live weather is not available, and for snow depth. */
 const ST = { Gilgit: [35.921, 74.314], Skardu: [35.287, 75.655], Astore: [35.357, 74.857], Hunza: [36.306, 74.617], Gupis: [36.229, 73.448], Chilas: [35.42, 74.096], Bunji: [35.653, 74.629], Babusar: [35.201, 74.047] };
 const SP = { 'Astore, upper areas': [35.05, 74.95], 'Shigar, upper areas': [35.8, 75.45], 'Gilgit side valleys': [36.03, 74.5], 'Kharmang, upper areas': [34.76, 76.1], 'Ghaber, Tangir': [35.75, 73.45], Babusar: [35.201, 74.047], 'Kharmang, lower areas': [35.05, 76.05], 'Skardu city': [35.287, 75.655], 'Shigar, lower areas': [35.423, 75.737], 'Chilas city': [35.42, 74.096], 'Gilgit city': [35.921, 74.314], 'Gupis, 24 hours': [36.229, 73.448], 'Nagar, upper areas': [36.18, 74.85], 'Upper Hunza valleys': [36.7, 74.9] };
+
+/* A light colour for each district. */
+const DC = { Ghizer: '#e05fb0', Gilgit: '#f2d52e', Hunza: '#7c5cff', Nagar: '#12b5b0', Shigar: '#c29bff', Skardu: '#29a3e0', Ghanche: '#8d6e63', Kharmang: '#4453d6', Astore: '#c6e03a', Diamer: '#6f8fa8' };
+let coloured = false;
 
 const show = x => inD(x, fd) && (!fs || (fs === 'a' ? active(x) : is(x) === fs));
 const paused = r => /paus|suspend|withheld/i.test(r.detail);
@@ -43,14 +47,15 @@ function initMap() {
   /* Everything outside Gilgit-Baltistan is faded. */
   const rings = G.districts.flatMap(d => d.c.map(p => flip(p[0])));
   mask = L.polygon([[[-85, -180], [-85, 180], [85, 180], [85, -180]], ...rings], { stroke: false, fillColor: '#fff', fillOpacity: 0.86, interactive: false }).addTo(map);
+  map.createPane('dist').style.zIndex = 340;
   for (const d of G.districts) {
     const g = L.featureGroup();
     let big, m = 0;
     for (const p of d.c) {
-      const q = L.polygon(p.map(flip), { color: '#fff', weight: 1.3, opacity: 0.75, fillColor: '#e9c46a', fillOpacity: 0 }).addTo(g);
+      const q = L.polygon(p.map(flip), { color: '#fff', weight: 1.3, opacity: 0.75, fillColor: '#e9c46a', pane: 'dist', fillOpacity: 0, smoothFactor: 0.6 }).addTo(g);
       if (p[0].length > m) { m = p[0].length; big = q; }
     }
-    g.on('mouseover', () => d.n !== fd && g.setStyle({ fillOpacity: 0.14 })).on('mouseout', paint).on('click', () => { if (d.n !== fd && map.getZoom() < 9.5) pick(d.n); }).addTo(map);
+    g.on('mouseover', () => d.n !== fd && g.setStyle({ fillOpacity: coloured ? 0.42 : 0.14 })).on('mouseout', paint).on('click', () => { if (d.n !== fd && map.getZoom() < 9.5) pick(d.n); }).addTo(map);
     g.lb = L.tooltip({ permanent: true, direction: 'center', className: 'dl', interactive: false }).setLatLng(big.getBounds().getCenter()).setContent(E(d.n)).addTo(map);
     poly[d.n] = g;
   }
@@ -77,6 +82,11 @@ function initMap() {
   map.setMaxBounds(all.pad(0.6));
 }
 function turnOn(k, yes) {
+  if (k === 'dist') {
+    coloured = yes;
+    document.querySelector('[data-l=dist]').checked = yes;
+    return paint();
+  }
   if (!layers[k]) return;
   const add = l => (yes ? l.addTo(map) : l.remove());
   add(layers[k]);
@@ -85,7 +95,12 @@ function turnOn(k, yes) {
 }
 const home = () => map.fitBounds(L.featureGroup(Object.values(poly)).getBounds(), room());
 function paint() {
-  for (const [n, g] of Object.entries(poly)) g.setStyle(n === fd ? { color: '#ffb703', weight: 3, opacity: 1, fillOpacity: 0.08 } : { color: base === 'sat' ? '#fff' : '#3b5a4c', weight: base === 'sat' ? 1.3 : 1.8, opacity: 0.85, fillOpacity: 0 });
+  const sat = base === 'sat';
+  for (const [n, g] of Object.entries(poly)) {
+    const fillColor = DC[n] || '#888';
+    g.setStyle(n === fd ? { color: '#ffb703', weight: 3.5, opacity: 1, fillColor, fillOpacity: coloured ? 0.36 : 0.08 } : { color: sat ? '#fff' : '#2f4a3f', weight: 2.2, opacity: 0.95, fillColor, fillOpacity: coloured ? (sat ? 0.27 : 0.24) : 0 });
+  }
+  if (fd) poly[fd]?.bringToFront();
 }
 
 /* ---------- Drawing ---------- */

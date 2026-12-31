@@ -41,7 +41,7 @@ if (GB.ur) Object.assign(document.documentElement, { lang: 'ur', dir: 'rtl' });
 document.currentScript.insertAdjacentHTML('beforebegin', `
 <a class="skip" href="#main">Skip to the information</a>
 <header class="top"><canvas id="hs" aria-hidden="true"></canvas>
-  <a class="brand" href="./"><img src="gov.png" alt="Government of Gilgit-Baltistan"><img src="gbdma.png" alt="GBDMA"><span><b>Gilgit-Baltistan snow emergency</b><span>Gilgit-Baltistan Disaster Management Authority</span></span></a>
+  <a class="brand" href="./"><img src="gov.webp" width="516" height="577" alt="Government of Gilgit-Baltistan"><img src="gbdma.webp" width="192" height="200" alt="GBDMA"><span><b>Gilgit-Baltistan snow emergency</b><span>Gilgit-Baltistan Disaster Management Authority</span></span></a>
   <div class="upd"><span>Last updated</span> <b id="age"></b> <span id="upd">loading</span></div>
   <div class="tools"><button class="narrow" data-find>${svg('search')}<span class="vh">Search</span></button><button id="lang" data-en></button><a class="btn wide" href="lite.html">Light version</a><button class="wide" data-share>Share</button></div>
 </header>

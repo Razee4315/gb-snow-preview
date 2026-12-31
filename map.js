@@ -1,8 +1,15 @@
 /* The map on map.html. Lines of roads, rivers and districts come from geo.json, everything else from data.json. */
 
-let G, map, base = 'sat', tiles, mask, fs = '', fd = PARAMS.get('d') || '';
+let G, map, base = 'sat', tiles, mask, fd = PARAMS.get('d') || '';
+/* The map opens with active incidents only. A link to one incident shows all of them. */
+let fs = PARAMS.get('incident') ? '' : 'a';
 let marks = {}, poly = {}, layers = {}, spots = {}, labels = [], movers = [], byDistrict;
 const SMALL = innerWidth < 761;
+
+/* Layers that are on when somebody opens the map for the first time. Their own choice is remembered after that. */
+const FIRST = ['roads', 'inc'];
+let on = FIRST;
+try { on = JSON.parse(GB.get('gblay')) || FIRST; } catch (e) {}
 
 /* Places for PMD temperatures, used when live weather is not available, and for snow depth. */
 const ST = { Gilgit: [35.921, 74.314], Skardu: [35.287, 75.655], Astore: [35.357, 74.857], Hunza: [36.306, 74.617], Gupis: [36.229, 73.448], Chilas: [35.42, 74.096], Bunji: [35.653, 74.629], Babusar: [35.201, 74.047] };
@@ -16,12 +23,13 @@ const photosIn = n => {
   const a = findPhotos(n);
   return a.length ? pics(n) + `<small>${E(a[0][0].cap)}, ${E(a[0][0].date)}</small>` : '';
 };
-const room = () => ({ paddingTopLeft: [16, 66], paddingBottomRight: [!SMALL && $('lg').open ? 256 : 16, 30] });
+const room = () => ({ paddingTopLeft: [16, 66], paddingBottomRight: [16, 40] });
 
 /* ---------- Setting up ---------- */
 
 function initMap() {
-  map = L.map('map', { zoomSnap: 0.1, minZoom: 6, maxZoom: 18 });
+  map = L.map('map', { zoomSnap: 0.25, minZoom: 6, maxZoom: 17, zoomControl: false, wheelPxPerZoomLevel: 110, wheelDebounceTime: 25, bounceAtZoomLimits: false });
+  L.control.zoom({ position: 'bottomright', zoomInTitle: T('Zoom in'), zoomOutTitle: T('Zoom out') }).addTo(map);
   map.attributionControl.setPrefix('');
   const u = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
   tiles = {
@@ -42,7 +50,7 @@ function initMap() {
       const q = L.polygon(p.map(flip), { color: '#fff', weight: 1.3, opacity: 0.75, fillColor: '#e9c46a', fillOpacity: 0 }).addTo(g);
       if (p[0].length > m) { m = p[0].length; big = q; }
     }
-    g.on('mouseover', () => d.n !== fd && g.setStyle({ fillOpacity: 0.14 })).on('mouseout', paint).on('click', () => pick(d.n === fd ? '' : d.n)).addTo(map);
+    g.on('mouseover', () => d.n !== fd && g.setStyle({ fillOpacity: 0.14 })).on('mouseout', paint).on('click', () => { if (d.n !== fd && map.getZoom() < 9.5) pick(d.n); }).addTo(map);
     g.lb = L.tooltip({ permanent: true, direction: 'center', className: 'dl', interactive: false }).setLatLng(big.getBounds().getCenter()).setContent(E(d.n)).addTo(map);
     poly[d.n] = g;
   }
@@ -54,18 +62,26 @@ function initMap() {
   layers.riv = L.layerGroup([
     L.polyline((G.rivers || []).map(flip), { renderer, interactive: false, color: '#2b9be0', weight: 2, opacity: 0.9 }),
     ...(G.rnames || []).map(n => L.tooltip({ permanent: true, direction: 'center', className: 'rl', interactive: false }).setLatLng([n[2], n[1]]).setContent(E(n[0]))),
-  ]).addTo(map);
-  layers.min = L.layerGroup([L.polyline((G.minor || []).map(flip), { renderer, interactive: false, color: '#ffd98a', weight: 1.6, opacity: 0.95 })]).addTo(map);
-  for (const k of ['roads', 'link', 'mach', 'pow', 'inc', 'snow', 'wx']) {
-    layers[k] = L.layerGroup();
-    if (k !== 'snow') layers[k].addTo(map);
-  }
+  ]);
+  layers.min = L.layerGroup([L.polyline((G.minor || []).map(flip), { renderer, interactive: false, color: '#ffd98a', weight: 1.6, opacity: 0.95 })]);
+  for (const k of ['roads', 'link', 'mach', 'pow', 'inc', 'snow', 'wx']) layers[k] = L.layerGroup();
+  for (const k of on) turnOn(k, true);
   map.on('zoomend', () => { if (D && grouped() !== byDistrict) machines(); });
   map.on('zoomend moveend', declash);
   map.on('popupopen', () => { if (SMALL) $('lg').open = false; });
   L.Popup.mergeOptions({ autoPanPaddingTopLeft: [12, 66], autoPanPaddingBottomRight: [12, 20] });
-  $('lg').open = innerWidth > 1180;
+  /* The map cannot be dragged away from Gilgit-Baltistan. */
+  const all = L.featureGroup(Object.values(poly)).getBounds();
   home();
+  map.setMinZoom(Math.max(6, Math.floor(map.getZoom() * 4 - 2) / 4));
+  map.setMaxBounds(all.pad(0.6));
+}
+function turnOn(k, yes) {
+  if (!layers[k]) return;
+  const add = l => (yes ? l.addTo(map) : l.remove());
+  add(layers[k]);
+  if (k === 'link') add(layers.min);
+  document.querySelector(`[data-l=${k}]`).checked = yes;
 }
 const home = () => map.fitBounds(L.featureGroup(Object.values(poly)).getBounds(), room());
 function paint() {
@@ -96,17 +112,19 @@ function drawRoad(r) {
   const text = more => `<b>${E(r.name)}</b><p class="${s} st">${lb(r)}</p><p>${E(r.detail)}</p>${machinesOn(r.name)}${r.eta ? `<p>Expected time: ${E(r.eta)}</p>` : ''}<small>${more}</small> ${old(r.asof)}${photosIn(r.name)}`;
   if (!line) {
     if (!inD(r, fd) || !placed(r)) return;
+    const layer = s === 'blocked' ? 'roads' : 'link';
     const work = s !== 'open' && !paused(r);
-    const m = L.marker([r.lat, r.lon], { title: T(r.name), icon: L.divIcon(work ? { className: 'ws ' + s, iconSize: [21, 21], html: '<i></i>' } : { className: 'gd ' + s, iconSize: [13, 13] }) }).bindPopup(text(`${E(r.district)}. ${E(r.asof)}. Approximate location.`), pop).addTo(layers.link);
-    spots.road[r.name] = { m, layer: 'link' };
+    const m = L.marker([r.lat, r.lon], { title: T(r.name), icon: L.divIcon(work ? { className: 'ws ' + s, iconSize: [21, 21], html: '<i></i>' } : { className: 'gd ' + s, iconSize: [13, 13] }) }).bindPopup(text(`${E(r.district)}. ${E(r.asof)}. Approximate location.`), pop).addTo(layers[layer]);
+    spots.road[r.name] = { m, layer };
     return;
   }
-  const valley = isFinite(r.lat), layer = valley ? 'link' : 'roads', on = layers[layer], a = flip(line);
-  L.polyline(a, { color: '#fff', weight: valley ? 6 : 8, opacity: 0.9, interactive: false }).addTo(on);
-  L.polyline(a, { color: COLOR[s], weight: valley ? 3.5 : 5 }).bindPopup(text(E(r.asof)), pop).addTo(on);
-  if (!paused(r)) L.polyline(a, { color: '#fff', weight: valley ? 2 : s === 'open' ? 4 : 3, dashArray: s === 'open' ? '.1 26' : '9 17', className: 'flow', interactive: false }).addTo(on);
+  const valley = isFinite(r.lat), layer = valley && s !== 'blocked' ? 'link' : 'roads', box = layers[layer], a = flip(line); /* a closed road always shows */
+  L.polyline(a, { color: '#fff', weight: valley ? 6 : 8, opacity: 0.9, interactive: false }).addTo(box);
+  L.polyline(a, { color: COLOR[s], weight: valley ? 3.5 : 5 }).bindPopup(text(E(r.asof)), pop).addTo(box);
+  /* Moving dashes mean work is going on. */
+  if (s !== 'open' && !paused(r)) L.polyline(a, { color: '#fff', weight: valley ? 2 : 3, dashArray: '9 17', className: 'flow', interactive: false }).addTo(box);
   /* A wide invisible line makes the road easy to touch. */
-  const m = L.polyline(a, { color: '#000', weight: 22, opacity: 0 }).bindPopup(text(E(r.asof)), pop).addTo(on);
+  const m = L.polyline(a, { color: '#000', weight: 22, opacity: 0 }).bindPopup(text(E(r.asof)), pop).addTo(box);
   spots.road[r.name] = { m, layer, line: a };
 }
 function drawIncident(x, i) {
@@ -286,7 +304,7 @@ function pick(d) {
 function go(kind, name) {
   const s = spots[kind]?.[name];
   if (!s || !map) return;
-  if (!map.hasLayer(layers[s.layer])) document.querySelector(`[data-l=${s.layer}]`).click();
+  if (!map.hasLayer(layers[s.layer])) turnOn(s.layer, true);
   if (s.line) {
     map.fitBounds(s.line, { ...room(), animate: false });
     s.m.openPopup(s.line[Math.floor(s.line.length / 2)]);
@@ -360,9 +378,26 @@ $('base').onclick = e => {
   paint();
 };
 $('lay').onchange = e => {
-  const k = e.target.dataset.l, on = e.target.checked;
   if (!map) return;
-  on ? layers[k].addTo(map) : layers[k].remove();
-  if (k === 'link') on ? layers.min.addTo(map) : layers.min.remove();
+  turnOn(e.target.dataset.l, e.target.checked);
+  GB.put('gblay', JSON.stringify([...document.querySelectorAll('#lay input:checked')].map(x => x.dataset.l)));
   declash();
+};
+/* The position stays on this phone or computer. It is not sent anywhere. */
+let me;
+$('loc').onclick = () => {
+  if (!map) return;
+  const say = t => {
+    $('locs').textContent = t;
+    $('loc').classList.add('say');
+    setTimeout(() => { $('locs').textContent = 'My location'; $('loc').classList.remove('say'); }, 4000);
+  };
+  if (!navigator.geolocation) return say('Location not available');
+  navigator.geolocation.getCurrentPosition(p => {
+    const at = [p.coords.latitude, p.coords.longitude];
+    if (!map.options.maxBounds.contains(at)) return say('You are outside Gilgit-Baltistan');
+    me?.remove();
+    me = L.circleMarker(at, { radius: 9, color: '#fff', weight: 3, fillColor: '#1767c9', fillOpacity: 1 }).bindPopup(T('My location')).addTo(map);
+    map.flyTo(at, 11, { duration: 0.8 });
+  }, () => say('Location not available'), { timeout: 15000 });
 };

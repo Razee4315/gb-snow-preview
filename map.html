@@ -13,28 +13,28 @@
 <script src="common.js"></script><script src="site.js" data-page="map"></script>
 <main id="main" class="room">
 <aside class="side">
-  <div class="f"><h1>Map and incidents</h1><div class="chips" id="chips" role="group" aria-label="Incidents"><button aria-pressed="true" data-s="">All</button><button aria-pressed="false" data-s="a">Active</button><button aria-pressed="false" data-s="Closed">Resolved</button></div><select id="dist" aria-label="Select district"><option value="">All districts</option></select></div>
+  <div class="f"><h1>Map and incidents</h1><div class="chips" id="chips" role="group" aria-label="Incidents"><button aria-pressed="true" data-s="a">Active</button><button aria-pressed="false" data-s="">All</button><button aria-pressed="false" data-s="Closed">Resolved</button></div><select id="dist" aria-label="Select district"><option value="">All districts</option></select></div>
   <div id="dc" hidden></div>
   <p class="m cnt" id="n" role="status"></p>
   <ul id="inc"></ul>
 </aside>
 <div class="mapw">
   <div id="map" role="region" aria-label="Interactive map of roads and incidents"></div><canvas id="ms" aria-hidden="true"></canvas>
-  <button class="ov" id="reset">Whole GB</button>
-  <details class="ov" id="lg"><summary>Layers and legend</summary>
+  <div class="ctl"><button id="reset">Whole GB</button><button id="loc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locs">My location</span></button></div>
+  <p class="ov key" id="key"><span class="st blocked">Closed</span><span class="st working">In progress</span><span class="st open">Open</span></p>
+  <details class="ov" id="lg"><summary>Show more</summary>
     <div id="base" role="group" aria-label="Map type"><button aria-pressed="true" data-b="sat">Satellite</button><button aria-pressed="false" data-b="st">Street</button><button aria-pressed="false" data-b="ter">Terrain</button><button aria-pressed="false" data-b="pl">Plain</button></div>
     <div id="lay">
       <label><input type="checkbox" data-l="roads" checked><i class="ln"></i>Roads</label>
-      <label><input type="checkbox" data-l="link" checked><i class="ln" style="--c:#c9a75a"></i>Link roads</label>
-      <label><input type="checkbox" data-l="riv" checked><i class="ln" style="--c:#2b9be0"></i>Rivers</label>
-      <label><input type="checkbox" data-l="mach" checked><svg viewBox="0 0 24 16"><use href="#dz"/></svg>Machinery</label>
-      <label><input type="checkbox" data-l="pow" checked><svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg>Power</label>
+      <label><input type="checkbox" data-l="link"><i class="ln" style="--c:#c9a75a"></i>Link roads</label>
+      <label><input type="checkbox" data-l="riv"><i class="ln" style="--c:#2b9be0"></i>Rivers</label>
+      <label><input type="checkbox" data-l="mach"><svg viewBox="0 0 24 16"><use href="#dz"/></svg>Machinery</label>
+      <label><input type="checkbox" data-l="pow"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg>Power</label>
       <label><input type="checkbox" data-l="inc" checked><svg viewBox="0 0 24 24"><path d="M12 4 2.500 20h19z"/></svg>Incidents</label>
-      <label><input type="checkbox" data-l="wx" checked><svg class="wi" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></svg>Weather</label>
+      <label><input type="checkbox" data-l="wx"><svg class="wi" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></svg>Weather</label>
       <label><input type="checkbox" data-l="snow"><i class="dot"></i>Snow depth</label>
     </div>
-    <p class="key"><span class="st blocked">Closed</span><span class="st working">In progress</span><span class="st open">Open</span></p>
-    <small>Touch any point for details and photos. Moving symbols are not live positions. Falling snow means it is snowing now.</small>
+    <small>Touch any road or symbol for details and photos. Moving symbols are not live positions. Falling snow means it is snowing now.</small>
   </details>
 </div>
 </main>

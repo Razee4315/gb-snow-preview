@@ -30,7 +30,7 @@ const hit = (x, s) => !s || active(x) === (s === 'active');
 function list() {
   const base = D.incidents.filter(x => inD(x, f.d) && (!f.type || x.type === f.type)), a = base.filter(x => hit(x, f.status));
   $('chips').innerHTML = [['', 'All', ''], ['active', 'Active', 'working'], ['resolved', 'Resolved', 'open']].map(([s, t, c]) => `<button class="${c}" data-s="${s}" aria-pressed="${s === f.status}">${t} <b>${base.filter(x => hit(x, s)).length}</b></button>`).join('');
-  $('n').textContent = `${a.length} incidents`;
+  $('n').textContent = many(a.length, 'incident');
   $('inc').innerHTML = a.map(incidentCard).join('') || '<div class="empty"><p>No incidents here for this filter.</p><button id="clr">Show all incidents</button></div>';
   $('ty').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === f.type));
   keep(f);

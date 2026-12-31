@@ -40,10 +40,10 @@ function list() {
   const base = D.roads.filter(r => inD(r, f.d) && (!q || [r.name, r.district, r.detail].some(x => (x + ' ' + T(x)).toLowerCase().includes(q))));
   const a = base.filter(r => !f.status || rs(r) === f.status);
   $('chips').innerHTML = [['', 'All'], ...Object.entries(N)].map(([s, t]) => `<button class="${s}" data-s="${s}" aria-pressed="${s === f.status}">${t} <b>${s ? count(base, s) : base.length}</b></button>`).join('');
-  $('rn').textContent = `${a.length} roads`;
+  $('rn').textContent = many(a.length, 'road');
   $('roads').innerHTML = [['blocked', 'Closed roads'], ['working', 'Roads with work in progress'], ['open', 'Open roads']].map(([s, t]) => {
     const g = a.filter(r => rs(r) === s);
-    return g.length ? `<section class="blk"><div class="hd"><h2>${t}</h2><span class="m">${g.length} roads</span></div>${cut(s, g).map(roadCard).join('')}${cut(s, g).length < g.length ? `<button class="all" data-all="${s}">Show all ${g.length}</button>` : ''}</section>` : '';
+    return g.length ? `<section class="blk"><div class="hd"><h2>${t}</h2><span class="m">${many(g.length, 'road')}</span></div>${cut(s, g).map(roadCard).join('')}${cut(s, g).length < g.length ? `<button class="all" data-all="${s}">Show all ${g.length}</button>` : ''}</section>` : '';
   }).join('') || '<div class="empty"><p>No road matches.</p><button id="clr">Show all roads</button></div>';
   $('bd').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === f.d));
   keep(f);

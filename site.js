@@ -148,6 +148,8 @@ function swipe() {
 
 /* ---------- Cards ---------- */
 
+/* 1 road, 2 roads */
+const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const steps = (n, s) => `<div class="steps ${s}" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= n ? 'y' : ''}"></i>`).join('')}</div>`;
 const by = (d, when) => `<div class="by">${districtLink(d)} <span>${E(when)}</span> ${old(when)}</div>`;
 const onMap = (kind, name) => `<a class="lnk" href="${E(to('map.html', { [kind]: name }))}">Show on map</a>`;

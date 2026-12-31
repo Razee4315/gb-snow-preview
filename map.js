@@ -267,7 +267,7 @@ extraFrames.push(t => {
 
 function list() {
   const a = D.incidents.map((x, i) => [x, i]).filter(([x]) => show(x));
-  $('n').textContent = a.length + ' incidents';
+  $('n').textContent = many(a.length, 'incident');
   $('inc').innerHTML = a.map(([x, i]) => {
     const s = is(x);
     return `<li><button data-i="${i}"><span class="h">${icon(x.type, s)}<span><b>${E(x.title)}</b><span class="m">${E(x.place)}, ${E(x.district)}. ${E(x.when)}</span></span></span>${steps({ Reported: 1, Responding: 2, Closed: 3 }[s], s)}<span class="st ${s}">${IS[s]}</span></button></li>`;
@@ -278,7 +278,7 @@ function summary() {
   box.hidden = !fd;
   if (!fd) return;
   const roads = D.roads.filter(r => inD(r, fd));
-  box.innerHTML = `<div class="h"><h2>${E(fd)}</h2><button id="clr">Clear</button></div><p>${D.incidents.filter(x => inD(x, fd) && active(x)).length} active incidents, ${roads.filter(r => rs(r) === 'open').length} of ${roads.length} roads open, including highways</p><a class="more" href="${E(to('district.html', { d: fd }))}">See all information of this district</a>`;
+  box.innerHTML = `<div class="h"><h2>${E(fd)}</h2><button id="clr">Clear</button></div><p>${many(D.incidents.filter(x => inD(x, fd) && active(x)).length, 'active incident')}, ${roads.filter(r => rs(r) === 'open').length} of ${roads.length} roads open, including highways</p><a class="more" href="${E(to('district.html', { d: fd }))}">See all information of this district</a>`;
   $('clr').onclick = () => pick('');
 }
 function mark(i) {

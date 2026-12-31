@@ -336,26 +336,103 @@ function fit(c) {
   return [x, w, h];
 }
 const extraFrames = []; /* map.js adds its own drawing here */
-function snow() {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const hf = flakes(innerWidth < 641 ? 35 : 70);
-  let z = 0, seen = true;
-  new IntersectionObserver(l => (seen = l.at(-1).isIntersecting)).observe($('hs'));
-  const go = t => {
-    if (t - z > 40 && !document.hidden) {
-      z = t;
-      if (seen) {
-        const [x, w, h] = fit($('hs'));
-        x.globalAlpha = 0.5;
-        for (const f of hf) {
-          const y = (f.y + (t * f.v) / 9000) % 1;
-          x.beginPath();
-          x.arc(((f.x + Math.sin(t / 1800 + f.a) * 0.006) % 1) * w, y * (h + 8) - 4, f.r, 0, 7);
-          x.fill();
-        }
+
+/* Flakes are drawn once as small pictures and then only moved, so the animation stays smooth on slow phones. */
+function flakePictures() {
+  const make = (size, paint) => {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const x = c.getContext('2d');
+    x.translate(size / 2, size / 2);
+    paint(x, size / 2);
+    return c;
+  };
+  const soft = make(48, (x, r) => {
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, r);
+    g.addColorStop(0, '#fff');
+    g.addColorStop(0.35, '#ffffffe0');
+    g.addColorStop(1, '#fff0');
+    x.fillStyle = g;
+    x.fillRect(-r, -r, 2 * r, 2 * r);
+  });
+  /* Six equal arms. Each branch is [distance from the centre, length]. */
+  const crystal = (branches, heart) => make(96, (x, r) => {
+    x.strokeStyle = '#fff';
+    x.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      x.lineWidth = 5;
+      x.beginPath();
+      x.moveTo(0, 0);
+      x.lineTo(0, -r * 0.9);
+      x.stroke();
+      x.lineWidth = 4;
+      for (const [from, len] of branches) for (const side of [-1, 1]) {
+        x.beginPath();
+        x.moveTo(0, -r * from);
+        x.lineTo(side * r * len * 0.87, -r * (from + len * 0.5));
+        x.stroke();
       }
-      for (const f of extraFrames) f(t);
+      if (heart) {
+        x.beginPath();
+        x.moveTo(0, -r * heart);
+        x.lineTo(r * heart * 0.87, -r * heart * 0.5);
+        x.stroke();
+      }
+      x.rotate(Math.PI / 3);
     }
+  });
+  return { soft, crystals: [crystal([[0.35, 0.3], [0.6, 0.22]], 0), crystal([[0.5, 0.34]], 0.26), crystal([[0.28, 0.2], [0.48, 0.28], [0.7, 0.16]], 0)] };
+}
+function snow() {
+  const c = $('hs'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, pic = flakePictures();
+  const R = (a, b) => a + Math.random() * (b - a);
+  let x, w, h, all = [], quiet = [], seen = true, prev = 0, slow = 0, wind = 0;
+
+  /* Far flakes are small, faint and slow. Near ones are larger, faster and show their six arms. */
+  const flake = kind => ({
+    far: { s: R(3, 5.5), v: R(7, 12), o: R(0.35, 0.6), sway: 4 },
+    mid: { s: R(6, 10), v: R(14, 22), o: R(0.5, 0.8), sway: 8 },
+    near: { s: R(13, 24), v: R(20, 32), o: R(0.45, 0.75), sway: 14, pic: pic.crystals[Math.floor(R(0, 3))], turn: R(-0.5, 0.5) },
+  })[kind];
+  function layout() {
+    [x, w, h] = fit(c);
+    const n = Math.min(1.6, (w * h) / 100000); /* the same thickness of snow on every screen */
+    all = [['far', 55], ['mid', 26], ['near', 13]].flatMap(([k, m]) => Array.from({ length: Math.max(4, Math.round(m * n)) }, () => ({ ...flake(k), x: R(0, w), y: R(-20, h), a: R(0, 6.3), k: R(0.4, 0.9) })));
+    const box = c.getBoundingClientRect();
+    quiet = [...document.querySelectorAll('.brand > span, .upd')].map(e => { const b = e.getBoundingClientRect(); return [b.left - box.left - 6, b.top - box.top - 4, b.right - box.left + 6, b.bottom - box.top + 4]; });
+  }
+  function paint(t, dt) {
+    x.clearRect(0, 0, w, h);
+    /* Wind that rises and drops slowly */
+    wind = 9 * Math.sin(t / 7000) + 5 * Math.sin(t / 2900 + 1);
+    for (const f of all) {
+      f.y += f.v * dt;
+      f.x += wind * (f.v / 22) * dt;
+      if (f.y > h + f.s) { f.y = -f.s; f.x = R(0, w); }
+      if (f.x > w + 30) f.x = -20;
+      if (f.x < -30) f.x = w + 20;
+      const X = f.x + Math.sin((t / 1000) * f.k + f.a) * f.sway;
+      /* Snow fades behind the words, so they stay easy to read */
+      const near = quiet.some(b => X > b[0] && X < b[2] && f.y > b[1] && f.y < b[3]);
+      f.dim = (f.dim ?? 1) + ((near ? 0.22 : 1) - (f.dim ?? 1)) * Math.min(1, dt * 5 + (still ? 1 : 0));
+      x.globalAlpha = f.o * f.dim;
+      if (f.pic) {
+        x.save();
+        x.translate(X, f.y);
+        x.rotate(f.a + (t / 1000) * f.turn);
+        x.drawImage(f.pic, -f.s / 2, -f.s / 2, f.s, f.s);
+        x.restore();
+      } else x.drawImage(pic.soft, X - f.s / 2, f.y - f.s / 2, f.s, f.s);
+    }
+  }
+  new ResizeObserver(() => { layout(); paint(prev, 0); }).observe(c);
+  if (still) return;
+  new IntersectionObserver(l => (seen = l.at(-1).isIntersecting)).observe(c);
+  const go = t => {
+    const dt = Math.min(0.05, (t - prev) / 1000);
+    prev = t;
+    if (seen && x && !document.hidden) paint(t, dt);
+    if (t - slow > 40 && !document.hidden) { slow = t; for (const f of extraFrames) f(t); }
     requestAnimationFrame(go);
   };
   requestAnimationFrame(go);

@@ -1051,16 +1051,16 @@
    "1122"
   ],
   [
-   "Diamer control room",
-   "05812-920181"
+   "Provincial control room",
+   "05811-920208"
   ],
   [
-   "Kharmang control room",
-   "05815-927000"
-  ],
-  [
-   "GBDMA, Gilgit",
+   "GBDMA control room",
    "05811-920874"
+  ],
+  [
+   "Baltistan divisional control room",
+   "05815-920200"
   ]
  ],
  "machinery": [
@@ -1421,5 +1421,113 @@
    "lat": 34.935,
    "lon": 76.19
   }
- ]
+ ],
+ "directory": {
+  "provincial": [
+   [
+    "Provincial control room, Home Department, Gilgit",
+    [
+     "05811-920208",
+     "05811-920209",
+     "0355-5406655"
+    ]
+   ],
+   [
+    "Provincial control room, WhatsApp",
+    [
+     "0342-5035645"
+    ]
+   ],
+   [
+    "GBDMA control room, Gilgit, 24 hours",
+    [
+     "05811-920874",
+     "05811-922030"
+    ]
+   ],
+   [
+    "Rescue, all districts",
+    [
+     "1122"
+    ]
+   ]
+  ],
+  "divisions": [
+   {
+    "name": "Gilgit Division",
+    "commissioner": "",
+    "districts": [
+     {
+      "district": "Gilgit",
+      "dc": "05811-920100",
+      "police": "05811-930345"
+     },
+     {
+      "district": "Hunza",
+      "dc": "05813-920100",
+      "police": "05813-930722"
+     },
+     {
+      "district": "Nagar",
+      "dc": "05813-922001",
+      "police": "05813-932014"
+     },
+     {
+      "district": "Ghizer",
+      "dc": "05814-920100",
+      "police": "05814-931027"
+     }
+    ]
+   },
+   {
+    "name": "Baltistan Division",
+    "commissioner": "",
+    "districts": [
+     {
+      "district": "Skardu",
+      "dc": "05815-920200",
+      "police": "05815-930132"
+     },
+     {
+      "district": "Shigar",
+      "dc": "05815-924000",
+      "control": "05815-924007",
+      "police": "05815-933041"
+     },
+     {
+      "district": "Ghanche",
+      "dc": "05816-920143",
+      "police": "05816-930115"
+     },
+     {
+      "district": "Kharmang",
+      "dc": "05815-927055",
+      "control": "05815-927000",
+      "police": "05815-936006"
+     }
+    ],
+    "control": [
+     "05815-920200",
+     "05815-920185"
+    ]
+   },
+   {
+    "name": "Diamer–Astore Division",
+    "commissioner": "",
+    "districts": [
+     {
+      "district": "Diamer",
+      "dc": "05812-920055",
+      "control": "05812-920181",
+      "police": "05812-930037"
+     },
+     {
+      "district": "Astore",
+      "dc": "05817-920100",
+      "police": "05817-920018"
+     }
+    ]
+   }
+  ]
+ }
 }

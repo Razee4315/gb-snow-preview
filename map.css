@@ -45,6 +45,7 @@
 #lay svg { width: 22px; height: 16px; fill: var(--ink); }
 #lay svg.wi { fill: none; color: var(--snow); }
 .ln { width: 22px; height: 5px; border-radius: 3px; background: var(--c, linear-gradient(90deg, var(--blocked) 33%, var(--working) 33% 66%, var(--open) 66%)); }
+.sq { width: 22px; height: 14px; border-radius: 3px; background: linear-gradient(90deg, #7c5cff66 33%, #12b5b066 33% 66%, #f2d52e88 66%); }
 .dot { width: 14px; height: 14px; margin: 0 4px; border-radius: 50%; background: #8cc8f2; }
 #lg small { display: block; padding: 6px 14px 12px; font-weight: 400; line-height: 1.35; }
 

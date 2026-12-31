@@ -194,6 +194,24 @@
    "lon": 73.87
   },
   {
+   "district": "Ghizer",
+   "name": "Kuhbat to Gupis road",
+   "status": "open",
+   "detail": "Cleared by private blade tractor.",
+   "asof": "29 Dec",
+   "lat": 36.229,
+   "lon": 73.448
+  },
+  {
+   "district": "Ghizer",
+   "name": "Rowshan to Khusbat road",
+   "status": "working",
+   "detail": "GBDMA blade tractor engaged.",
+   "asof": "29 Dec",
+   "lat": 36.19,
+   "lon": 73.33
+  },
+  {
    "district": "Hunza",
    "name": "All district roads",
    "status": "open",
@@ -203,19 +221,118 @@
    "lon": 74.66
   },
   {
-   "district": "Nagar",
-   "name": "Hisper, Hoper, Miacher, Bar and other valley roads",
+   "district": "Hunza",
+   "name": "Chapursan Valley road",
    "status": "open",
-   "detail": "All inter and intra-district roads open.",
-   "asof": "30 Dec",
-   "lat": 36.24,
-   "lon": 74.72
+   "detail": "All district roads reported open.",
+   "asof": "30 Dec, 8:31 PM",
+   "lat": 36.83,
+   "lon": 74.55
+  },
+  {
+   "district": "Hunza",
+   "name": "Misgar road",
+   "status": "open",
+   "detail": "All district roads reported open.",
+   "asof": "30 Dec, 8:31 PM",
+   "lat": 36.785,
+   "lon": 74.765
+  },
+  {
+   "district": "Hunza",
+   "name": "Shimshal road",
+   "status": "open",
+   "detail": "All district roads reported open.",
+   "asof": "30 Dec, 8:31 PM",
+   "lat": 36.44,
+   "lon": 75.1
+  },
+  {
+   "district": "Nagar",
+   "name": "Hisper Valley road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.172,
+   "lon": 74.994
+  },
+  {
+   "district": "Nagar",
+   "name": "Hoper Valley road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.222,
+   "lon": 74.78
+  },
+  {
+   "district": "Nagar",
+   "name": "Miacher Valley road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.247,
+   "lon": 74.57
+  },
+  {
+   "district": "Nagar",
+   "name": "Nagar Khas road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.262,
+   "lon": 74.74
+  },
+  {
+   "district": "Nagar",
+   "name": "Pissan Valley road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.25,
+   "lon": 74.518
+  },
+  {
+   "district": "Nagar",
+   "name": "Chaprote Valley road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.27,
+   "lon": 74.266
+  },
+  {
+   "district": "Nagar",
+   "name": "Bar Valley road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.386,
+   "lon": 74.282
+  },
+  {
+   "district": "Nagar",
+   "name": "Dadimal Valley road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.253,
+   "lon": 74.586
+  },
+  {
+   "district": "Nagar",
+   "name": "Fekher Valley road",
+   "status": "open",
+   "detail": "Open for traffic.",
+   "asof": "30 Dec, 7:24 PM",
+   "lat": 36.268,
+   "lon": 74.612
   },
   {
    "district": "Diamer",
    "name": "Khinner Valley road",
    "status": "partial",
-   "detail": "C&W staff.",
+   "detail": "C&W staff working.",
    "asof": "30 Dec, 7:45 PM",
    "eta": "1 day from 30 Dec",
    "lat": 35.5,
@@ -265,7 +382,7 @@
    "district": "Diamer",
    "name": "Gais Pain and Bala Valley road",
    "status": "partial",
-   "detail": "C&W staff.",
+   "detail": "C&W staff working.",
    "asof": "30 Dec, 7:45 PM",
    "eta": "3 days from 30 Dec",
    "lat": 35.43,
@@ -305,7 +422,7 @@
    "district": "Diamer",
    "name": "Dodishal Valley road",
    "status": "partial",
-   "detail": "C&W staff.",
+   "detail": "C&W staff working.",
    "asof": "30 Dec, 7:45 PM",
    "eta": "3 days from 30 Dec",
    "lat": 35.72,
@@ -386,6 +503,42 @@
    "lon": 75.655
   },
   {
+   "district": "Skardu",
+   "name": "Sundus, Ranga and Katpana, 5 link roads",
+   "status": "open",
+   "detail": "Cleared on 30 December.",
+   "asof": "30 Dec",
+   "lat": 35.322,
+   "lon": 75.578
+  },
+  {
+   "district": "Skardu",
+   "name": "Balgar Yultar, Ansari Mohalla Gayoul and Uswa School link roads",
+   "status": "open",
+   "detail": "Cleared on 30 December.",
+   "asof": "30 Dec",
+   "lat": 35.3,
+   "lon": 75.625
+  },
+  {
+   "district": "Skardu",
+   "name": "250 Bed Hospital road, both sides",
+   "status": "open",
+   "detail": "Cleared on 30 December.",
+   "asof": "30 Dec",
+   "lat": 35.305,
+   "lon": 75.6
+  },
+  {
+   "district": "Skardu",
+   "name": "Shigri Bala and Shigri Kalan road",
+   "status": "open",
+   "detail": "Cleared on 30 December.",
+   "asof": "30 Dec",
+   "lat": 35.34,
+   "lon": 75.53
+  },
+  {
    "district": "Shigar",
    "name": "Thorgu Bridge to Shigar Town",
    "status": "open",
@@ -409,6 +562,24 @@
    "asof": "30 Dec",
    "lat": 35.666,
    "lon": 75.45
+  },
+  {
+   "district": "Shigar",
+   "name": "Shigar Main Bazaar to Niali village",
+   "status": "open",
+   "detail": "Cleared by wheel loader and tractor bucket.",
+   "asof": "30 Dec",
+   "lat": 35.45,
+   "lon": 75.71
+  },
+  {
+   "district": "Shigar",
+   "name": "Shigar to Yuno",
+   "status": "open",
+   "detail": "Cleared by wheel loader and tractor bucket.",
+   "asof": "30 Dec",
+   "lat": 35.41,
+   "lon": 75.68
   },
   {
    "district": "Ghanche",
@@ -891,5 +1062,364 @@
    "GBDMA, Gilgit",
    "05811-920874"
   ]
+ ],
+ "machinery": [
+  {
+   "district": "Gilgit",
+   "total": 12,
+   "basis": "operational, 7 C&W and 5 DDMA",
+   "asof": "28 Dec",
+   "sites": [
+    {
+     "place": "Gilgit district",
+     "n": 12,
+     "kind": "7 C&W and 5 DDMA machines",
+     "lat": 35.921,
+     "lon": 74.314
+    }
+   ]
+  },
+  {
+   "district": "Ghizer",
+   "total": 5,
+   "basis": "working in Tehsil Yasin",
+   "asof": "30 Dec",
+   "sites": [
+    {
+     "place": "Tehsil Yasin",
+     "n": 5,
+     "kind": "3 tractor blades and 2 dozers",
+     "road": "Yasin main and link roads"
+    }
+   ]
+  },
+  {
+   "district": "Hunza",
+   "total": 8,
+   "basis": "available, 4 GBDMA and 4 C&W",
+   "asof": "28 Dec",
+   "sites": [
+    {
+     "place": "Hunza district",
+     "n": 8,
+     "kind": "4 GBDMA and 4 C&W machines",
+     "lat": 36.306,
+     "lon": 74.617
+    }
+   ]
+  },
+  {
+   "district": "Nagar",
+   "total": 6,
+   "basis": "available, 3 GBDMA and 3 C&W",
+   "asof": "30 Dec",
+   "sites": [
+    {
+     "place": "Nagar district",
+     "n": 6,
+     "kind": "3 GBDMA and 3 C&W machines",
+     "road": "Nagar Khas road"
+    }
+   ]
+  },
+  {
+   "district": "Diamer",
+   "total": 12,
+   "basis": "deployed on valley roads",
+   "asof": "30 Dec",
+   "sites": [
+    {
+     "place": "Botogah Valley",
+     "n": 1,
+     "kind": "Hired wheel loader",
+     "road": "Botogah Valley road"
+    },
+    {
+     "place": "Thak Valley",
+     "n": 1,
+     "kind": "C&W wheel dozer",
+     "road": "Thak Valley road"
+    },
+    {
+     "place": "Thore Valley",
+     "n": 1,
+     "kind": "Hired loader",
+     "road": "Thore Valley road"
+    },
+    {
+     "place": "Hudur Valley",
+     "n": 1,
+     "kind": "Company tractor",
+     "road": "Hudur Valley road"
+    },
+    {
+     "place": "Darel Valley",
+     "n": 2,
+     "kind": "NLC loader and C&W wheel loader",
+     "road": "Darel Valley road"
+    },
+    {
+     "place": "Tangir Valley",
+     "n": 2,
+     "kind": "NLC loader and DDMA tractor",
+     "road": "Tangir Valley road"
+    },
+    {
+     "place": "Khanbari Valley",
+     "n": 1,
+     "kind": "ICC wheel loader",
+     "road": "Khanbari Valley road"
+    },
+    {
+     "place": "Goherabad Valley",
+     "n": 1,
+     "kind": "Hired tractor",
+     "road": "Goherabad Valley road"
+    },
+    {
+     "place": "Bunar Valley",
+     "n": 1,
+     "kind": "Private tractor",
+     "road": "Bunar Valley road"
+    },
+    {
+     "place": "Niat Valley",
+     "n": 1,
+     "kind": "DDMA blade tractor",
+     "road": "Niat Valley road"
+    }
+   ]
+  },
+  {
+   "district": "Astore",
+   "total": 10,
+   "basis": "in district, 4 GBDMA, 5 C&W and 1 MC",
+   "asof": "26 Dec",
+   "sites": [
+    {
+     "place": "Astore district",
+     "n": 10,
+     "kind": "4 GBDMA, 5 C&W and 1 MC machine",
+     "lat": 35.357,
+     "lon": 74.857
+    }
+   ]
+  },
+  {
+   "district": "Skardu",
+   "total": 17,
+   "basis": "engaged on the work",
+   "asof": "30 Dec",
+   "sites": [
+    {
+     "place": "Skardu city and nearby areas",
+     "n": 11,
+     "kind": "Loader, excavator, dumper, blades and trolleys",
+     "road": "Skardu city, bazaar and link roads"
+    },
+    {
+     "place": "Skardu Airport",
+     "n": 2,
+     "kind": "Wheel loader and grader",
+     "lat": 35.3355,
+     "lon": 75.536
+    },
+    {
+     "place": "Shigri Bala and Kalan",
+     "n": 1,
+     "kind": "Wheel loader",
+     "road": "Shigri Bala and Shigri Kalan road"
+    },
+    {
+     "place": "Sermik",
+     "n": 1,
+     "kind": "GBDMA wheel loader",
+     "road": "Skardu to Sermik"
+    },
+    {
+     "place": "Kachura",
+     "n": 1,
+     "kind": "Truck",
+     "lat": 35.439,
+     "lon": 75.45
+    },
+    {
+     "place": "Roundu",
+     "n": 1,
+     "kind": "Tractor with blade",
+     "lat": 35.62,
+     "lon": 75.2
+    }
+   ]
+  },
+  {
+   "district": "Shigar",
+   "total": 6,
+   "basis": "deployed on valley roads",
+   "asof": "30 Dec",
+   "sites": [
+    {
+     "place": "Shigar Town to Chhurka and Alchori",
+     "n": 3,
+     "kind": "Tractor blades: 1 C&W, 1 DDMA, 1 hired",
+     "road": "Shigar Town to Chhurka, Alchori and Gulabpur"
+    },
+    {
+     "place": "Gulabpur and upper valley",
+     "n": 3,
+     "kind": "2 tractor blades and 1 GBDMA wheel dozer",
+     "road": "Basha Valley, Tissar and Chutron to upper valleys"
+    }
+   ]
+  },
+  {
+   "district": "Ghanche",
+   "total": 4,
+   "basis": "engaged on two main roads",
+   "asof": "30 Dec",
+   "sites": [
+    {
+     "place": "Siachen Road",
+     "n": 2,
+     "kind": "GBDMA wheel dozer and C&W tractor",
+     "road": "Siachen Road, Ghuwari to Khaplu"
+    },
+    {
+     "place": "Mashabrum Road",
+     "n": 2,
+     "kind": "GBDMA tractor blade and C&W tractor",
+     "road": "Mashabrum Road, Haldi onwards"
+    }
+   ]
+  },
+  {
+   "district": "Kharmang",
+   "total": 6,
+   "basis": "deployed, 3 working at present",
+   "asof": "30 Dec",
+   "sites": [
+    {
+     "place": "Kharmang main road",
+     "n": 6,
+     "kind": "6 machines deployed, 3 working",
+     "road": "Mehdiabad to Kharmang Khas"
+    }
+   ]
+  },
+  {
+   "district": "Major highways",
+   "total": 7,
+   "basis": "on Jaglot–Skardu Road",
+   "asof": "29 Dec",
+   "sites": [
+    {
+     "place": "Jaglot–Skardu Road",
+     "n": 7,
+     "kind": "FWO clearance machinery",
+     "road": "Jaglot–Skardu Road, Dambudas to Skardu"
+    }
+   ]
+  }
+ ],
+ "power": [
+  {
+   "district": "Gilgit",
+   "name": "Jalalabad and Oshikhandass line",
+   "status": "working",
+   "detail": "Damaged 45 ft poles fixed and main line restored up to the start of both areas. Circuit to be laid on 31 December.",
+   "asof": "30 Dec, 9:40 PM",
+   "lat": 35.903,
+   "lon": 74.491
+  },
+  {
+   "district": "Gilgit",
+   "name": "Hopy village, Bagrote",
+   "status": "open",
+   "detail": "Supply temporarily restored from 2 MW power station, Bagrote.",
+   "asof": "30 Dec, 9:40 PM",
+   "lat": 35.98,
+   "lon": 74.532
+  },
+  {
+   "district": "Gilgit",
+   "name": "Sinakar village, from Hamaran",
+   "status": "open",
+   "detail": "Supply temporarily restored from 3.5 MW power station, Hamaran.",
+   "asof": "30 Dec, 9:40 PM",
+   "lat": 35.9596,
+   "lon": 74.517
+  },
+  {
+   "district": "Diamer",
+   "name": "Chilas and valleys",
+   "status": "working",
+   "detail": "143 poles and 12 transformers reported damaged on 28 December. 7 of 10 electricity complaints resolved by 30 December.",
+   "asof": "30 Dec, 7:45 PM",
+   "lat": 35.42,
+   "lon": 74.096
+  },
+  {
+   "district": "Nagar",
+   "name": "Minapin and Pissan, 2 MW station channel",
+   "status": "blocked",
+   "detail": "Channel damaged by landslide on 27 December.",
+   "asof": "27 Dec",
+   "lat": 36.252,
+   "lon": 74.536
+  },
+  {
+   "district": "Nagar",
+   "name": "Sumayar",
+   "status": "working",
+   "detail": "Generator set for District Nagar being moved to Sumayar.",
+   "asof": "30 Dec",
+   "lat": 36.305,
+   "lon": 74.655
+  },
+  {
+   "district": "Skardu",
+   "name": "Skardu thermal generators",
+   "status": "working",
+   "detail": "Access cleared, one set test run and fuel on the way. Supply running by schedule.",
+   "asof": "29 Dec",
+   "lat": 35.3,
+   "lon": 75.67
+  },
+  {
+   "district": "Shigar",
+   "name": "Shigar power stations, 6 of 8 working",
+   "status": "working",
+   "detail": "6 stations fully working and 2 under restoration.",
+   "asof": "30 Dec",
+   "lat": 35.423,
+   "lon": 75.737
+  },
+  {
+   "district": "Shigar",
+   "name": "Hashupi station",
+   "status": "open",
+   "detail": "Station restored.",
+   "asof": "28 Dec",
+   "lat": 35.511,
+   "lon": 75.682
+  },
+  {
+   "district": "Shigar",
+   "name": "Testey station",
+   "status": "open",
+   "detail": "Station restored.",
+   "asof": "28 Dec",
+   "lat": 35.6616,
+   "lon": 75.8483
+  },
+  {
+   "district": "Kharmang",
+   "name": "Kharmang Khas",
+   "status": "open",
+   "detail": "Electricity restored by the Water and Power Department.",
+   "asof": "29 Dec, 11:32 PM",
+   "lat": 34.935,
+   "lon": 76.19
+  }
  ]
 }

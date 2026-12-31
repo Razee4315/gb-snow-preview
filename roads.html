@@ -30,6 +30,9 @@
 </div></main>
 <script>
 const f = { q: PARAMS.get('q') || '', d: PARAMS.get('d') || '', status: ORDER.includes(PARAMS.get('status')) ? PARAMS.get('status') : '' };
+/* On phones a long group starts short, with a button to show the rest. Closed roads are never cut. */
+const full = new Set();
+const cut = (s, g) => (innerWidth < 641 && s !== 'blocked' && !f.q && !f.d && !f.status && !full.has(s) && g.length > 8 ? g.slice(0, 5) : g);
 const count = (a, s) => a.filter(r => rs(r) === s).length;
 
 function list() {
@@ -40,7 +43,7 @@ function list() {
   $('rn').textContent = `${a.length} roads`;
   $('roads').innerHTML = [['blocked', 'Closed roads'], ['working', 'Roads with work in progress'], ['open', 'Open roads']].map(([s, t]) => {
     const g = a.filter(r => rs(r) === s);
-    return g.length ? `<section class="blk"><div class="hd"><h2>${t}</h2><span class="m">${g.length} roads</span></div>${g.map(roadCard).join('')}</section>` : '';
+    return g.length ? `<section class="blk"><div class="hd"><h2>${t}</h2><span class="m">${g.length} roads</span></div>${cut(s, g).map(roadCard).join('')}${cut(s, g).length < g.length ? `<button class="all" data-all="${s}">Show all ${g.length}</button>` : ''}</section>` : '';
   }).join('') || '<div class="empty"><p>No road matches.</p><button id="clr">Show all roads</button></div>';
   $('bd').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === f.d));
   keep(f);
@@ -72,6 +75,6 @@ $('q').oninput = e => { f.q = e.target.value; if (D) list(); };
 $('dist').onchange = e => { f.d = e.target.value; list(); };
 $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { f.status = b.dataset.s; list(); } };
 $('bd').onclick = e => { const b = e.target.closest('button'); if (b) { f.d = $('dist').value = b.dataset.d === f.d ? '' : b.dataset.d; list(); } };
-$('roads').onclick = e => { if (e.target.id === 'clr') { f.q = f.d = f.status = $('q').value = $('dist').value = ''; list(); } };
+$('roads').onclick = e => { if (e.target.dataset.all) { full.add(e.target.dataset.all); list(); } if (e.target.id === 'clr') { f.q = f.d = f.status = $('q').value = $('dist').value = ''; list(); } };
 </script>
 </body></html>

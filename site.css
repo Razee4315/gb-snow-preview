@@ -303,6 +303,7 @@ main { display: block; min-height: 60vh; }
 .road .steps { margin-top: 9px; }
 .road .do2 { display: grid; gap: 4px; justify-items: end; text-align: end; }
 .road .do2 > * { min-height: 32px; padding: 3px 0; }
+.all { width: 100%; min-height: 50px; font-weight: 600; }
 .linkb { border: 0; background: none; color: var(--link); text-decoration: underline; font-weight: 600; padding: 0; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
 .steps i { height: 6px; border-radius: 3px; background: var(--line); }
@@ -543,7 +544,7 @@ footer p { max-width: 110ch; }
   .gal.six { grid-template-columns: 1fr 1fr; }
   .gal span { padding: 10px 12px 12px; font-size: 16px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--side)); padding: 2px var(--side); }
-  .chips button { flex: none; }
+  .chips > * { flex: none; }
   .tb > * { flex: 1 1 100%; }
   .tb .chips { flex: 0 0 auto; width: calc(100% + 2 * var(--side)); }
   .fc { table-layout: fixed; }

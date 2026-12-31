@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>GB snow emergency dashboard</title>
+<meta name="claude:search" content="A public situation dashboard for a winter snow emergency: a map of Gilgit-Baltistan with road status lines and incident markers, an incident sidebar with filters, road clearance progress by district, snowfall depth, weather forecast and district response. Green and white official look. Also known as a situation room or crisis map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1512);--ink:light-dark(#13201a,#e9f1ec);--mute:light-dark(#52625a,#a3b5ab);--line:light-dark(#d5ded9,#2b3a33);--soft:light-dark(#eef4f0,#16211c);--top:light-dark(#0b5d3b,#08422a);--open:light-dark(#17804f,#45c487);--partial:light-dark(#a86500,#f0b04a);--working:light-dark(#1d68b8,#74b1f5);--blocked:light-dark(#bf2222,#ff7b72);--snow:light-dark(#3f7fb5,#8cc4f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h2{font-size:26px;line-height:1.15}h3{font-size:17px}
+.w{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}section{padding-block:36px}
+.st{font-weight:700;color:var(--c)}.st::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+.open,.Closed{--c:var(--open)}.partial,.Reported{--c:var(--partial)}.working{--c:var(--working)}.blocked,.Responding{--c:var(--blocked)}
+small,.m{color:var(--mute);font-size:14px}
+button,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--top);color:#fff;border-color:var(--top)}:focus-visible{outline:3px solid var(--working);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:var(--top);color:#fff;padding-block:14px}header .w{display:flex;align-items:center;gap:14px}header img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}header h1{font-size:clamp(21px,2.6vw,30px);line-height:1.1}header p{font-size:14px}header .u{margin-left:auto;text-align:right}@media(max-width:640px){header .w{flex-wrap:wrap}header .g{display:none}header .t{flex:1}header .u{margin:0;text-align:left;width:100%}}
+.lead{padding-block:18px}.lead h2{font-size:clamp(22px,2.8vw,32px);margin-bottom:14px;text-wrap:balance}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.k b{display:block;font-size:30px;line-height:1.1}@media(max-width:760px){.k{grid-template-columns:1fr 1fr}}</style>
+<header><div class="w"><img class="g" src="gov.png" alt="Government of Gilgit-Baltistan"><img src="gbdma.png" alt="GBDMA"><div class="t"><h1>Gilgit-Baltistan snow emergency</h1><p>Gilgit-Baltistan Disaster Management Authority</p></div><p class="u">Last updated<br><b id="upd">loading</b></p></div></header>
+<main>
+<div class="w lead"><h2 id="head">Loading the latest position</h2><div class="k" id="kpi"></div></div>
+<style>.map{display:grid;grid-template-columns:380px minmax(0,1fr);border-block:1px solid var(--line);height:min(760px,86vh);min-height:560px}aside{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}.f{padding:14px 16px;display:grid;gap:10px;border-bottom:1px solid var(--line)}.f div{display:flex;gap:6px;flex-wrap:wrap}.f button{padding:0 11px;min-height:40px;font-size:14px}#inc{overflow:auto;flex:1;list-style:none;padding:0}#inc button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 16px;background:none}#inc button:hover,#inc .on{background:var(--soft)}#inc b{display:block;line-height:1.3}#inc span{font-size:14px;display:block}
+.tr{display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 4px}.tr i{height:5px;border-radius:3px;background:var(--line)}.tr .y{background:var(--c)}
+#map{background:light-dark(#dfe8e5,#0f1a17);z-index:0;font:inherit}.lg{background:var(--bg);color:var(--ink);padding:9px 12px;border-radius:8px;font-size:14px;line-height:1.65}.lg i{display:inline-block;width:20px;height:4px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:7px}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}.leaflet-popup-content{font:15px/1.45 "Hanken Grotesk",system-ui;margin:14px 16px}.leaflet-popup-content p{margin:6px 0 0}.dl{background:none;border:0;box-shadow:none;font-weight:700;font-size:13px;color:light-dark(#3d5248,#b7c9bf);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}.dl::before{display:none}.leaflet-bar a{width:40px!important;height:40px!important;line-height:40px!important;background:var(--bg);color:var(--ink)}.leaflet-control-attribution{background:color-mix(in srgb,var(--bg) 80%,transparent)!important;color:var(--mute)}.leaflet-control-attribution a{color:inherit}#map .leaflet-control-attribution{white-space:normal}
+@media(max-width:900px){.map{display:flex;flex-direction:column-reverse;height:auto}#map{height:460px;flex:none;width:100%}.map{overflow:hidden}aside{border:0}#inc{max-height:480px}}</style>
+<div class="map"><aside><div class="f"><h2 style="font-size:20px">Incidents <span id="n" class="m"></span></h2><div id="chips"><button aria-pressed="true" data-s="">All</button><button aria-pressed="false" data-s="Responding">Active</button><button aria-pressed="false" data-s="Closed">Closed</button></div><select id="dist" aria-label="District"><option value="">All districts</option></select></div><ul id="inc"></ul></aside><div id="map" role="region" aria-label="Map of incidents and road status"></div></div>
+<style>#road .top{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:18px}#road .top p{flex:1 1 320px}.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:8px}.bar i{background:var(--c)}.key{display:flex;gap:8px 22px;flex-wrap:wrap;margin-bottom:22px}.rg{columns:2 380px;column-gap:40px}.rg h3{break-after:avoid}.rg article{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:18px}.rr{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line)}.rr>div:first-child{display:flex;justify-content:space-between;gap:12px}.rr>div:first-child span{white-space:nowrap;font-size:14px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:7px 0 5px}.four i{height:6px;border-radius:3px;background:var(--line)}.four .y{background:var(--c)}</style>
+<section id="road"><div class="w"><div class="top"><div><h2>Road clearance progress</h2></div><select id="rd" aria-label="Road district"><option value="">All roads</option></select></div><div class="bar" id="bar"></div><div class="key" id="key"></div><div class="rg" id="roads"></div></div></section>
+<style>.two{background:var(--soft)}.two>.w{display:grid;grid-template-columns:1fr 1fr;gap:48px}@media(max-width:900px){.two>.w{grid-template-columns:1fr}}.sn{display:grid;grid-template-columns:150px minmax(0,1fr) 76px;gap:12px;align-items:center;padding:5px 0;font-size:15px}.sn i{display:block;height:18px;background:var(--snow);border-radius:0 5px 5px 0}.sn b{text-align:right;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}td,th{text-align:left;padding:9px 6px 9px 0;border-bottom:1px solid var(--line)}td.s{color:var(--snow);font-weight:700}@media(max-width:600px){table{font-size:13px}.sn{grid-template-columns:118px minmax(0,1fr) 62px}}</style>
+<section class="two"><div class="w"><div><h2>Snowfall</h2><p class="m" id="sn" style="margin:6px 0 12px"></p><div id="snow"></div></div><div><h2>Weather forecast</h2><p id="wt" style="margin-top:8px"></p><table><thead id="wh"></thead><tbody id="wb"></tbody></table><p class="m" id="wi" style="margin-top:8px"></p></div></div></section>
+<style>.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px 40px;margin-top:20px}.rs ul{padding-left:18px;margin-top:6px}.rs li{margin-bottom:5px}.ad{background:var(--top);color:#fff}.ad .w{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}.ad ul{padding-left:20px;margin-top:12px}.ad dl{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin:12px 0 0}.ad dd{margin:0;font-weight:700}@media(max-width:760px){.ad .w{grid-template-columns:1fr}}footer{padding-block:20px}</style>
+<section><div class="w"><h2>Response by district</h2><div class="rs" id="resp"></div></div></section>
+<section class="ad"><div class="w"><div><h2>Travel advice</h2><ul id="adv"></ul></div><div><h2>Emergency contacts</h2><dl id="con"></dl></div></div></section>
+</main><footer class="w m">Compiled from reports of district administrations, DDMAs, GBDMA, FWO and PMD. Markers with a dashed ring show an approximate location. Place locations © OpenStreetMap contributors. Boundaries by geoBoundaries, roads by Natural Earth. Boundaries are indicative only.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const N={open:'Open',partial:'Partly open',working:'Clearance on',blocked:'Blocked'},O=['blocked','working','partial','open'];
+const css=v=>getComputedStyle(document.body).getPropertyValue(v);
+const col=v=>{const s=document.createElement('i');s.style.color='var(--'+v+')';document.body.append(s);const c=getComputedStyle(s).color;s.remove();return c};
+let D,G,map,lay,marks={},sel='',fs='',fd='',last='';
+const IS={Responding:'Response in progress',Closed:'Closed',Reported:'Reported'},IC={Responding:'blocked',Closed:'open',Reported:'partial'};
+const known=(o,k,d)=>Object.hasOwn(o,k)?k:d;
+function drawMap(){
+ if(!window.L||!G||!D)return;
+ if(!map){map=L.map('map',{zoomSnap:.25,scrollWheelZoom:false,minZoom:6,maxZoom:15});map.fitBounds([[34.6,72.5],[37.05,77.2]]);map.attributionControl.setPrefix('');
+  if(!/claude|anthropic/.test(location.hostname)&&location.protocol.startsWith('http'))L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  const c=L.control({position:innerWidth<700?'topright':'bottomright'});c.onAdd=()=>{const d=L.DomUtil.create('div','lg');d.innerHTML=O.map(s=>`<div class="${s}"><i></i>${N[s]}</div>`).join('');return d};c.addTo(map);lay=L.layerGroup().addTo(map)}
+ lay.clearLayers();marks={};const F=a=>a.map(p=>[p[1],p[0]]),tiles=!/claude|anthropic/.test(location.hostname);
+ for(const x of G.districts){let big=null,m=0;for(const p of x.c){const g=L.polygon(p.map(F),{color:col('mute'),weight:1,opacity:.7,fillColor:css('--bg')||'#fff',fillOpacity:tiles?0:1,interactive:false});g.setStyle({fillColor:col('bg')});lay.addLayer(g);if(p[0].length>m){m=p[0].length;big=g}}
+  L.tooltip({permanent:true,direction:'center',className:'dl',interactive:false}).setLatLng(big.getBounds().getCenter()).setContent(E(x.n)).addTo(lay)}
+ for(const l of G.rivers)L.polyline(F(l),{color:col('snow'),weight:1.2,opacity:.6,interactive:false}).addTo(lay);
+ if(!tiles)for(const l of G.other)L.polyline(F(l),{color:col('mute'),weight:1,opacity:.35,interactive:false}).addTo(lay);
+ for(const r of D.roads){const l=G.roads[r.line];if(!l)continue;const s=known(N,r.status,'partial');L.polyline(F(l),{color:col('bg'),weight:8,interactive:false}).addTo(lay);L.polyline(F(l),{color:col(s),weight:4.5}).bindPopup(`<b>${E(r.name)}</b><p class="${s}"><span class="st">${N[s]}</span></p><p>${E(r.detail)}</p><small>${E(r.asof)}</small>`).addTo(lay)}
+ D.incidents.forEach((x,i)=>{if(!show(x)||!isFinite(x.lat)||!isFinite(x.lon))return;const s=known(IS,x.status,'Reported'),c=col(IC[s]);const p=`<b>${E(x.title)}</b><p class="${s}"><span class="st">${IS[s]}</span></p><p>${E(x.detail)}</p><p>${E(x.response)}</p><small>${E(x.place)}, ${E(x.district)}. ${E(x.when)}</small>`;
+  if(x.approx)L.circleMarker([x.lat,x.lon],{radius:14,color:c,weight:1.5,dashArray:'3 4',fill:false,interactive:false}).addTo(lay);
+  marks[i]=L.circleMarker([x.lat,x.lon],{radius:8,color:col('bg'),weight:2,fillColor:c,fillOpacity:1}).bindPopup(p,{maxWidth:280}).addTo(lay)})}
+const show=x=>(!fs||x.status===fs||(fs==='Responding'&&x.status==='Reported'))&&(!fd||x.district===fd);
+function list(){const a=D.incidents.map((x,i)=>[x,i]).filter(([x])=>show(x));$('n').textContent=a.length+' shown';
+ $('inc').innerHTML=a.map(([x,i])=>{const s=known(IS,x.status,'Reported'),n={Reported:1,Responding:2,Closed:3}[s];return `<li><button data-i="${i}" class="${s}"><b>${E(x.title)}</b><span class="m">${E(x.place)}, ${E(x.district)}. ${E(x.when)}</span><span class="tr">${[1,2,3].map(k=>`<i class="${k<=n?'y':''}"></i>`).join('')}</span><span class="st">${IS[s]}</span><span>${E(x.response)}</span></button></li>`}).join('')||'<li style="padding:16px">No incidents match this filter.</li>'}
+function roads(){const f=$('rd').value,g={};for(const r of D.roads)(g[r.district]??=[]).push(r);
+ const a=D.roads.filter(r=>!f||r.district===f),c=s=>a.filter(r=>r.status===s).length;
+ $('bar').innerHTML=O.map(s=>`<i class="${s}" style="width:${100*c(s)/a.length}%"></i>`).join('');$('key').innerHTML=O.map(s=>`<span class="${s}"><span class="st">${c(s)}</span> ${N[s].toLowerCase()}</span>`).join('');
+ $('roads').innerHTML=Object.entries(g).filter(([k])=>!f||k===f).map(([k,v])=>`<article><h3>${E(k)}</h3>${v.map(r=>{const s=known(N,r.status,'partial'),n=O.indexOf(s)+1;return `<div class="rr ${s}"><div><b>${E(r.name)}</b><span class="st">${N[s]}</span></div><div class="four">${[1,2,3,4].map(i=>`<i class="${i<=n?'y':''}"></i>`).join('')}</div><div>${E(r.detail)}${r.eta?' Expected time: '+E(r.eta)+'.':''}</div><small>${E(r.asof)}</small></div>`}).join('')}</article>`).join('')}
+function opts(id,a){const e=$(id),v=e.value;[...e.options].slice(1).forEach(o=>o.remove());for(const x of[...new Set(a)]){const o=document.createElement('option');o.value=o.textContent=x;e.append(o)}e.value=v;if(e.selectedIndex<0)e.value=''}
+function render(){
+ $('upd').textContent=new Date(D.updated).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})+' PKT';
+ $('head').textContent=D.headline;const act=D.incidents.filter(x=>x.status!=='Closed').length;
+ $('kpi').innerHTML=D.kpis.map(k=>`<div><b>${E(k[0])}</b>${E(k[1])}<br><small>${E(k[2])}</small></div>`).join('');
+ opts('dist',D.incidents.map(x=>x.district).sort());opts('rd',D.roads.map(x=>x.district));list();roads();
+ const mx=Math.max(...D.snow.map(s=>+s[1]||0));$('sn').textContent=D.snow_note;$('snow').innerHTML=D.snow.map(s=>`<div class="sn"><span>${E(s[0])}</span><i style="width:${100*(+s[1]||0)/mx}%"></i><b>${E(s[2])}</b></div>`).join('');
+ const w=D.weather;$('wt').textContent=w.text;$('wi').textContent='Source: '+w.issued+'. Minimum is the latest recorded.';$('wh').innerHTML='<tr><th>Station</th><th>Min °C</th>'+w.days.map(d=>`<th>${E(d)}</th>`).join('')+'</tr>';
+ $('wb').innerHTML=w.rows.map(r=>`<tr><td>${E(r[0])}</td><td>${E(r[1]).replace('-','−')}</td>${r.slice(2).map(x=>`<td class="${x==='snow'?'s':''}">${x==='snow'?'Snow':x==='cloud'?'Cloudy':E(x)}</td>`).join('')}</tr>`).join('');
+ $('resp').innerHTML=D.response.map(r=>`<div><h3>${E(r[0])}</h3><ul>${r[1].map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`).join('');
+ $('adv').innerHTML=D.advice.map(x=>`<li>${E(x)}</li>`).join('');$('con').innerHTML=D.contacts.map(c=>`<dt>${E(c[0])}</dt><dd>${E(c[1])}</dd>`).join('');drawMap()}
+async function load(){try{const t=await(await fetch('data.json?t='+Date.now(),{cache:'no-store'})).text();if(t===last)return;const d=JSON.parse(t);last=t;D=d;G??=await(await fetch('geo.json')).json();render()}catch(e){if(!D)$('head').textContent='The latest position could not be loaded. Please refresh the page.'}}
+$('inc').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#inc .on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const m=marks[b.dataset.i];if(m&&map){map.setView(m.getLatLng(),Math.max(map.getZoom(),9));m.openPopup();if(innerWidth<901)$('map').scrollIntoView({block:'center'})}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b||!D)return;fs=b.dataset.s;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list();drawMap()};
+$('dist').onchange=e=>{fd=e.target.value;if(D){list();drawMap()}};$('rd').onchange=()=>D&&roads();
+const th=new MutationObserver(()=>D&&drawMap());th.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>D&&drawMap());
+load();setInterval(load,300000);
+}</script></body></html>

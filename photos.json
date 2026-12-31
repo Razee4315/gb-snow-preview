@@ -1,5 +1,35 @@
 [
  {
+  "src": "hunza_31a",
+  "cap": "Wheel loader clearing snow, Hunza",
+  "date": "31 Dec",
+  "for": [
+   "All district roads",
+   "Hunza district",
+   "Gilgit to Khunjerab"
+  ]
+ },
+ {
+  "src": "hunza_31b",
+  "cap": "Tractor blade clearing snow, Hunza",
+  "date": "31 Dec",
+  "for": [
+   "All district roads",
+   "Hunza district",
+   "Gilgit to Khunjerab"
+  ]
+ },
+ {
+  "src": "hunza_31c",
+  "cap": "Road clearance in progress, Hunza",
+  "date": "31 Dec",
+  "for": [
+   "All district roads",
+   "Hunza district",
+   "Gilgit to Khunjerab"
+  ]
+ },
+ {
   "src": "skardu_30a",
   "cap": "Wheel loader clearing snow, Skardu",
   "date": "30 Dec",

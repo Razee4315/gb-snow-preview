@@ -291,8 +291,8 @@ main { display: block; min-height: 60vh; }
 .card .h > div { flex: 1; }
 .by { display: flex; flex-wrap: wrap; gap: 3px 14px; align-items: center; color: var(--mute); font-size: 15px; }
 .by a { color: inherit; }
-.card .ft { margin-top: auto; padding-top: 3px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.lnk { padding: 5px 0; margin-inline-start: auto; font-weight: 600; white-space: nowrap; }
+.card .ft { margin-top: auto; padding-top: 3px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.lnk { padding: 5px 0; margin-inline-start: auto; font-weight: 600; white-space: nowrap; flex: none; }
 .card ul { padding-inline-start: 18px; }
 .card li { margin: 9px 0; }
 .eta { font-weight: 600; }
@@ -457,6 +457,9 @@ footer p { max-width: 110ch; }
   .nav a, .nav button { padding-inline: 10px; }
   .nav > a:first-child { margin-inline-start: -10px; }
   .brand b { font-size: 24px; }
+  .brand b, .brand span span, .upd, .tools * { white-space: nowrap; }
+  .tools .wide[href] { display: none; } /* the light version is also linked at the bottom of every page */
+  .brand img { width: 60px; height: 60px; }
   .split { grid-template-columns: 250px minmax(0, 1fr); gap: 36px; }
 }
 

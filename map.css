@@ -1,5 +1,5 @@
 /* Only for map.html */
-.room { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: calc(100dvh - 134px); min-height: 560px; border-bottom: 1px solid var(--line); }
+.room { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: calc(100dvh - 159px); min-height: 560px; border-bottom: 1px solid var(--line); }
 .side { display: flex; flex-direction: column; min-height: 0; border-inline-end: 1px solid var(--line); }
 .side h1 { font-size: 21px; }
 .f { padding: 14px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
@@ -83,7 +83,7 @@
 
 @media (max-width: 900px) {
   .room { display: flex; flex-direction: column; height: auto; }
-  .mapw { order: -1; height: calc(100dvh - 230px - var(--tabs)); min-height: 380px; border-bottom: 1px solid var(--line); }
+  .mapw { order: -1; height: calc(100dvh - 225px - var(--tabs)); min-height: 380px; border-bottom: 1px solid var(--line); }
   .side { border: 0; }
   #inc { overflow: visible; }
 }

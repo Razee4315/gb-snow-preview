@@ -21,6 +21,8 @@ const ICON = {
   search: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21',
   district: 'M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 6.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',
   share: 'M12 15V3M8 7l4-4 4 4M5 12v8h14v-8',
+  close: 'M6 6l12 12M18 6 6 18',
+  next: 'M9 5l7 7-7 7',
   light: 'M13 2 5 14h6l-1 8 8-12h-6z',
 };
 const svg = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
@@ -64,7 +66,8 @@ ${PAGES.filter(p => !tab.includes(p[0])).map(p => `<li><a href="${p[1]}"${cur(p[
 <li><button data-share>${svg('share')}<span>Share</span></button></li>
 <li><button data-close><span>Close</span></button></li></ul></dialog>
 <dialog class="pop" id="find" aria-label="Search"><form method="dialog"><input id="fq" type="search" autocomplete="off" placeholder="Search a road, place or district" aria-label="Search a road, place or district"><button data-close type="button">Close</button></form><div id="fr" aria-live="polite"></div></dialog>
-<dialog id="lb" aria-label="Photo"><img id="li" alt=""><p id="lc"></p><div><button data-g="-1">Previous</button><button data-g="1">Next</button><button data-g="0">Close</button></div></dialog>`);
+<dialog id="lb" aria-label="Photo"><div class="bar"><span id="ln"></span><button data-g="0" data-l="Close">${svg('close')}</button></div>
+<div class="stage" id="ls"><img id="li" alt="" draggable="false"><button class="prev" data-g="-1" data-l="Previous">${svg('next')}</button><button class="next" data-g="1" data-l="Next">${svg('next')}</button></div><p id="lc" aria-live="polite"><span></span> <small></small></p></dialog>`);
 }
 
 /* ---------- Words and symbols used on several pages ---------- */
@@ -108,15 +111,40 @@ const pics = n => {
   return a.length ? `<div class="ph">${a.map(([p, i]) => `<button data-p="${i}"><img loading="lazy" src="photos/${E(p.src)}_t.jpg" alt="${E(p.cap)}"></button>`).join('')}</div>` : '';
 };
 const tile = ([p, i]) => `<button data-p="${i}"><img loading="lazy" src="photos/${E(p.src)}_t.jpg" alt=""><span>${E(p.cap)}<small>${E(p.date)}</small></span></button>`;
+/* The small photo shows at once, then the large one takes its place. */
 function showPhoto() {
-  const p = PH[shown[at]];
-  $('li').src = `photos/${p.src}.jpg`;
-  $('li').alt = T(p.cap);
-  $('lc').textContent = `${p.cap}, ${p.date}`;
-  document.querySelectorAll('#lb [data-g="1"], #lb [data-g="-1"]').forEach(b => (b.hidden = shown.length < 2));
+  const p = PH[shown[at]], img = $('li'), big = new Image(), many = shown.length > 1;
+  img.src = `photos/${p.src}_t.jpg`;
+  img.alt = T(p.cap);
+  big.onload = () => { if (PH[shown[at]] === p) img.src = big.src; };
+  big.src = `photos/${p.src}.jpg`;
+  $('lc').children[0].textContent = p.cap;
+  $('lc').children[1].textContent = p.date;
+  $('ln').textContent = many ? `${at + 1} of ${shown.length}` : '';
+  document.querySelectorAll('#lb [data-l]').forEach(b => { b.setAttribute('aria-label', T(b.dataset.l)); b.hidden = !many && b.dataset.g !== '0'; });
   if (!$('lb').open) $('lb').showModal();
+  /* Loads the next photo in advance */
+  if (many) new Image().src = `photos/${PH[shown[(at + 1) % shown.length]].src}.jpg`;
 }
 const turn = n => { at = (at + n + shown.length) % shown.length; showPhoto(); };
+/* Swipe on phones: the photo follows the finger. */
+function swipe() {
+  const box = $('ls'), img = $('li');
+  let from = null, dx = 0;
+  const end = () => {
+    if (from === null) return;
+    from = null;
+    img.style.transition = '';
+    img.style.transform = '';
+    if (Math.abs(dx) > 50) turn((dx < 0) !== GB.ur ? 1 : -1);
+  };
+  box.onpointerdown = e => { if (e.isPrimary && shown.length > 1 && !e.target.closest('button')) { from = e.clientX; dx = 0; } };
+  box.onpointermove = e => { if (from !== null) { dx = e.clientX - from; img.style.transition = 'none'; img.style.transform = `translateX(${dx}px)`; } };
+  box.onpointerup = end;
+  box.onpointercancel = () => { dx = 0; end(); };
+  /* A click on the dark area closes the photo, a swipe does not. */
+  box.onclick = e => { if (e.target === box && Math.abs(dx) < 8) $('lb').close(); };
+}
 
 /* ---------- Cards ---------- */
 
@@ -302,6 +330,7 @@ function events() {
     else if (b.dataset.g) b.dataset.g === '0' ? $('lb').close() : turn(+b.dataset.g);
     else if ('share' in b.dataset) share(b);
   }, true);
+  swipe();
   $('fq').oninput = () => ($('fr').innerHTML = results($('fq').value));
   $('find').querySelector('form').onsubmit = e => { e.preventDefault(); $('fr').querySelector('a')?.click(); };
   document.addEventListener('keydown', e => {
@@ -390,14 +419,14 @@ function snow() {
 
   /* Far flakes are small, faint and slow. Near ones are larger, faster and show their six arms. */
   const flake = kind => ({
-    far: { s: R(3, 5.5), v: R(7, 12), o: R(0.35, 0.6), sway: 4 },
-    mid: { s: R(6, 10), v: R(14, 22), o: R(0.5, 0.8), sway: 8 },
-    near: { s: R(13, 24), v: R(20, 32), o: R(0.45, 0.75), sway: 14, pic: pic.crystals[Math.floor(R(0, 3))], turn: R(-0.5, 0.5) },
+    far: { s: R(1.8, 3.2), v: R(6, 10), o: R(0.4, 0.65), sway: 3 },
+    mid: { s: R(3.4, 5.4), v: R(12, 18), o: R(0.55, 0.85), sway: 6 },
+    near: { s: R(7, 12), v: R(17, 26), o: R(0.6, 0.9), sway: 9, pic: pic.crystals[Math.floor(R(0, 3))], turn: R(-0.5, 0.5) },
   })[kind];
   function layout() {
     [x, w, h] = fit(c);
     const n = Math.min(1.6, (w * h) / 100000); /* the same thickness of snow on every screen */
-    all = [['far', 55], ['mid', 26], ['near', 13]].flatMap(([k, m]) => Array.from({ length: Math.max(4, Math.round(m * n)) }, () => ({ ...flake(k), x: R(0, w), y: R(-20, h), a: R(0, 6.3), k: R(0.4, 0.9) })));
+    all = [['far', 60], ['mid', 28], ['near', 12]].flatMap(([k, m]) => Array.from({ length: Math.max(4, Math.round(m * n)) }, () => ({ ...flake(k), x: R(0, w), y: R(-20, h), a: R(0, 6.3), k: R(0.4, 0.9) })));
     const box = c.getBoundingClientRect();
     quiet = [...document.querySelectorAll('.brand > span, .upd')].map(e => { const b = e.getBoundingClientRect(); return [b.left - box.left - 6, b.top - box.top - 4, b.right - box.left + 6, b.bottom - box.top + 4]; });
   }

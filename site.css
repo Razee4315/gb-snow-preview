@@ -325,10 +325,24 @@ main { display: block; min-height: 60vh; }
 .gal span { padding: 13px 15px 16px; }
 .gal small { display: block; margin-top: 2px; }
 .gal.six { grid-template-columns: repeat(3, 1fr); }
-#lb { border: 0; border-radius: 12px; padding: 14px; max-width: min(94vw, 900px); background: #fff; color: var(--ink); }
-#lb img { display: block; margin: auto; max-width: 100%; max-height: 70vh; border-radius: 6px; }
-#lb p { margin: 10px 0; text-align: center; }
-#lb div { display: flex; gap: 8px; justify-content: center; }
+/* Photo viewer: the whole screen, dark, with the photo as large as possible */
+html:has(#lb[open]) { overflow: hidden; }
+#lb { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #0b1511; color: #fff; }
+#lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+#lb .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 8px 14px 8px 22px; font-weight: 600; }
+[dir="rtl"] #lb .bar { padding: 8px 22px 8px 14px; }
+#lb button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #ffffff24; color: #fff; }
+#lb button:hover { background: #ffffff45; }
+#lb .bar button { margin-inline-start: auto; }
+#lb .stage { position: relative; display: grid; place-items: center; padding: 0 88px; overflow: hidden; touch-action: pan-y pinch-zoom; }
+#lb img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; transition: transform 0.2s ease-out; }
+#lb .prev, #lb .next { position: absolute; top: calc(50% - 26px); width: 52px; height: 52px; }
+#lb .prev { inset-inline-start: 18px; }
+#lb .next { inset-inline-end: 18px; }
+#lb .prev .i, [dir="rtl"] #lb .next .i { transform: scaleX(-1); }
+[dir="rtl"] #lb .prev .i { transform: none; }
+#lc { padding: 16px 22px calc(22px + env(safe-area-inset-bottom)); text-align: center; font-size: 18px; }
+#lc small { display: block; color: #b9c9c1; }
 dialog::backdrop { background: #000b; }
 
 /* Advice and emergency numbers */
@@ -513,6 +527,12 @@ footer p { max-width: 110ch; }
   .pop#menu { margin: auto auto 0; width: 100%; max-width: 100%; border-radius: 14px 14px 0 0; }
 }
 
+@media (max-width: 1000px) {
+  .brand img { width: 54px; height: 54px; }
+  .brand b { font-size: 21px; }
+  .meta { gap: 14px; }
+  .upd { padding-inline-end: 14px; }
+}
 /* The top bar gets two lines before it becomes tight */
 @media (max-width: 860px) {
   .meta { width: 100%; margin: 0; gap: 16px; }
@@ -563,7 +583,8 @@ footer p { max-width: 110ch; }
   .fc { table-layout: fixed; }
   .fc th, .fc td { padding: 13px 3px; font-size: 15px; }
   .fc thead th { font-size: 14px; }
-  .fc th:first-child { width: 23%; }
+  .fc th:first-child { width: 22%; }
+  .fc th:nth-child(2) { width: 18%; }
   .fc td span { flex-direction: column; gap: 2px; font-size: 13px; }
   .days { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
   .sb { grid-template-columns: 138px minmax(0, 1fr) 66px; gap: 9px; }
@@ -572,7 +593,11 @@ footer p { max-width: 110ch; }
   .mch summary { grid-template-columns: 82px minmax(0, 1fr) 30px 16px; }
   #find { margin: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
   #fr { max-height: calc(100dvh - 80px); }
-  #lb div button { flex: 1; padding: 0 6px; }
+  /* On phones the arrows sit under the photo, close to the thumb, and the photo uses the full width */
+  #lb .stage { padding: 0 0 76px; }
+  #lb .prev, #lb .next { top: auto; bottom: 8px; }
+  #lb .prev { inset-inline-start: calc(50% - 72px); }
+  #lb .next { inset-inline-end: calc(50% - 72px); }
 }
 
 @media print {

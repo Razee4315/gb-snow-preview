@@ -30,7 +30,11 @@
    "status": "open",
    "detail": "Open for all types of traffic.",
    "asof": "31 Dec, 7:00 AM",
-   "line": "kkh_l"
+   "line": "kkh_l",
+   "over": [
+    "Diamer",
+    "Gilgit"
+   ]
   },
   {
    "district": "Major highways",
@@ -38,7 +42,12 @@
    "status": "open",
    "detail": "Open. Avoid unnecessary travel towards Khunjerab because of snow.",
    "asof": "31 Dec, 7:00 AM",
-   "line": "kkh_u"
+   "line": "kkh_u",
+   "over": [
+    "Gilgit",
+    "Nagar",
+    "Hunza"
+   ]
   },
   {
    "district": "Major highways",
@@ -46,7 +55,11 @@
    "status": "blocked",
    "detail": "Blocked at Astak by a slide. Machinery has reached the site.",
    "asof": "31 Dec, 7:00 AM",
-   "line": "jsr_open"
+   "line": "jsr_open",
+   "over": [
+    "Gilgit",
+    "Skardu"
+   ]
   },
   {
    "district": "Major highways",
@@ -55,7 +68,10 @@
    "detail": "Blocked at Basho by snow avalanche and debris on about 1.5 km. FWO clearance in progress.",
    "asof": "31 Dec, 7:00 AM",
    "line": "jsr",
-   "eta": "24 to 36 hours from 30 Dec afternoon, weather permitting"
+   "eta": "24 to 36 hours from 30 Dec afternoon, weather permitting",
+   "over": [
+    "Skardu"
+   ]
   },
   {
    "district": "Major highways",
@@ -63,7 +79,11 @@
    "status": "open",
    "detail": "Soil being spread on snow for smooth traffic.",
    "asof": "30 Dec",
-   "line": "gsr"
+   "line": "gsr",
+   "over": [
+    "Gilgit",
+    "Ghizer"
+   ]
   },
   {
    "district": "Major highways",
@@ -71,7 +91,10 @@
    "status": "blocked",
    "detail": "Closed by snow at multiple points. Machinery working from both sides.",
    "asof": "31 Dec, 7:00 AM",
-   "line": "avr"
+   "line": "avr",
+   "over": [
+    "Astore"
+   ]
   },
   {
    "district": "Astore",
@@ -94,77 +117,99 @@
    "name": "Rattu road",
    "status": "working",
    "detail": "Cleared up to Minhaj School.",
-   "asof": "29 Dec"
+   "asof": "29 Dec",
+   "lat": 35.13,
+   "lon": 74.8
   },
   {
    "district": "Gilgit",
    "name": "Bagrote Valley, Pharpo and Hopah roads",
    "status": "open",
    "detail": "Cleared.",
-   "asof": "29 Dec"
+   "asof": "29 Dec",
+   "lat": 36.0,
+   "lon": 74.55
   },
   {
    "district": "Gilgit",
    "name": "Sharot, Shakyot and Nopura roads",
    "status": "open",
    "detail": "Cleared.",
-   "asof": "29 Dec"
+   "asof": "29 Dec",
+   "lat": 35.98,
+   "lon": 74.08
   },
   {
    "district": "Gilgit",
    "name": "Kargah road",
    "status": "partial",
    "detail": "Open up to Phase VI. Machinery mobilized for the portion beyond.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 35.92,
+   "lon": 74.22
   },
   {
    "district": "Gilgit",
    "name": "Naltar road",
    "status": "working",
    "detail": "Machinery mobilized.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 36.16,
+   "lon": 74.18
   },
   {
    "district": "Gilgit",
    "name": "Haramosh Valley road",
    "status": "working",
    "detail": "Machinery mobilized.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 35.839,
+   "lon": 74.741
   },
   {
    "district": "Ghizer",
    "name": "Yasin main and link roads",
    "status": "open",
    "detail": "Main arteries and link roads cleared, up to Yasin Khad.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 36.37,
+   "lon": 73.33
   },
   {
    "district": "Ghizer",
    "name": "Darkut road",
    "status": "open",
    "detail": "Cleared by GBDMA tractor blade.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 36.62,
+   "lon": 73.42
   },
   {
    "district": "Ghizer",
    "name": "Ishkoman road",
    "status": "partial",
    "detail": "Cleared up to Bilhanz Pari.",
-   "asof": "29 Dec"
+   "asof": "29 Dec",
+   "lat": 36.5,
+   "lon": 73.87
   },
   {
    "district": "Hunza",
    "name": "All district roads",
    "status": "open",
    "detail": "All roads open for traffic. Light snowfall started in central Hunza on the evening of 30 December.",
-   "asof": "30 Dec, 8:31 PM"
+   "asof": "30 Dec, 8:31 PM",
+   "lat": 36.3,
+   "lon": 74.66
   },
   {
    "district": "Nagar",
    "name": "Hisper, Hoper, Miacher, Bar and other valley roads",
    "status": "open",
    "detail": "All inter and intra-district roads open.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 36.24,
+   "lon": 74.72
   },
   {
    "district": "Diamer",
@@ -172,7 +217,9 @@
    "status": "partial",
    "detail": "C&W staff.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "1 day from 30 Dec"
+   "eta": "1 day from 30 Dec",
+   "lat": 35.5,
+   "lon": 74.08
   },
   {
    "district": "Diamer",
@@ -180,7 +227,9 @@
    "status": "partial",
    "detail": "Hired wheel loader.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "1 day from 30 Dec"
+   "eta": "1 day from 30 Dec",
+   "lat": 35.35,
+   "lon": 74.13
   },
   {
    "district": "Diamer",
@@ -188,7 +237,9 @@
    "status": "partial",
    "detail": "C&W wheel dozer.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "2 days from 30 Dec"
+   "eta": "2 days from 30 Dec",
+   "lat": 35.32,
+   "lon": 74.04
   },
   {
    "district": "Diamer",
@@ -196,7 +247,9 @@
    "status": "partial",
    "detail": "Hired loader.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "2 days from 30 Dec"
+   "eta": "2 days from 30 Dec",
+   "lat": 35.45,
+   "lon": 73.84
   },
   {
    "district": "Diamer",
@@ -204,7 +257,9 @@
    "status": "partial",
    "detail": "Company tractor.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "1 day from 30 Dec"
+   "eta": "1 day from 30 Dec",
+   "lat": 35.51,
+   "lon": 73.93
   },
   {
    "district": "Diamer",
@@ -212,7 +267,9 @@
    "status": "partial",
    "detail": "C&W staff.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "3 days from 30 Dec"
+   "eta": "3 days from 30 Dec",
+   "lat": 35.43,
+   "lon": 74.21
   },
   {
    "district": "Diamer",
@@ -220,7 +277,9 @@
    "status": "partial",
    "detail": "NLC loader and C&W wheel loader.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "2 days from 30 Dec"
+   "eta": "2 days from 30 Dec",
+   "lat": 35.662,
+   "lon": 73.618
   },
   {
    "district": "Diamer",
@@ -228,7 +287,9 @@
    "status": "partial",
    "detail": "NLC loader and DDMA tractor.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "2 days from 30 Dec"
+   "eta": "2 days from 30 Dec",
+   "lat": 35.638,
+   "lon": 73.454
   },
   {
    "district": "Diamer",
@@ -236,7 +297,9 @@
    "status": "partial",
    "detail": "ICC wheel loader. Open up to Sair Khanbari.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "1 day from 30 Dec"
+   "eta": "1 day from 30 Dec",
+   "lat": 35.6,
+   "lon": 73.75
   },
   {
    "district": "Diamer",
@@ -244,7 +307,9 @@
    "status": "partial",
    "detail": "C&W staff.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "3 days from 30 Dec"
+   "eta": "3 days from 30 Dec",
+   "lat": 35.72,
+   "lon": 73.76
   },
   {
    "district": "Diamer",
@@ -252,7 +317,9 @@
    "status": "partial",
    "detail": "Hired tractor.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "1 day from 30 Dec"
+   "eta": "1 day from 30 Dec",
+   "lat": 35.55,
+   "lon": 74.42
   },
   {
    "district": "Diamer",
@@ -260,7 +327,9 @@
    "status": "partial",
    "detail": "Private tractor.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "4 days from 30 Dec"
+   "eta": "4 days from 30 Dec",
+   "lat": 35.36,
+   "lon": 74.33
   },
   {
    "district": "Diamer",
@@ -268,7 +337,9 @@
    "status": "partial",
    "detail": "DDMA blade tractor.",
    "asof": "30 Dec, 7:45 PM",
-   "eta": "2 days from 30 Dec"
+   "eta": "2 days from 30 Dec",
+   "lat": 35.26,
+   "lon": 74.17
   },
   {
    "district": "Skardu",
@@ -283,28 +354,36 @@
    "name": "Sundus to Kwardo and Qumrah bridge, 15 km",
    "status": "open",
    "detail": "Cleared on 30 December.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 35.33,
+   "lon": 75.6
   },
   {
    "district": "Skardu",
    "name": "Ranga to Gamba, 10 km",
    "status": "open",
    "detail": "Cleared on 30 December.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 35.313,
+   "lon": 75.542
   },
   {
    "district": "Skardu",
    "name": "Kumar to Qurdu main road, 15 km",
    "status": "open",
    "detail": "Cleared on 30 December.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 35.36,
+   "lon": 75.5
   },
   {
    "district": "Skardu",
    "name": "Skardu city, bazaar and link roads",
    "status": "open",
    "detail": "Cleared, with soil spread on icy portions at 8 places.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 35.287,
+   "lon": 75.655
   },
   {
    "district": "Shigar",
@@ -327,7 +406,9 @@
    "name": "Basha Valley, Tissar and Chutron to upper valleys",
    "status": "working",
    "detail": "Machinery on ground, C&W and GBDMA teams deployed.",
-   "asof": "30 Dec"
+   "asof": "30 Dec",
+   "lat": 35.666,
+   "lon": 75.45
   },
   {
    "district": "Ghanche",

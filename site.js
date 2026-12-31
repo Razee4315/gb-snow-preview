@@ -295,9 +295,9 @@ function results(q) {
   const words = plain(q).split(/\s+/).filter(Boolean);
   const has = (...a) => { const s = a.map(x => plain(x) + ' ' + plain(T(String(x)))).join(' '); return words.every(w => s.includes(w)); };
   const row = (href, title, sub, end = '') => `<a href="${E(href)}"><span><span>${E(title)}</span>${sub ? `<small>${E(sub)}</small>` : ''}</span>${end}</a>`;
-  const group = (name, a) => (a.length ? `<h3>${name}</h3>${a.slice(0, 8).join('')}` : '');
+  const group = (name, a) => (a.length ? `<h3>${name}</h3><div>${a.join('')}</div>` : '');
   const pages = PAGES.concat([['district', 'district.html', 'Your district'], ['lite', 'lite.html', 'Light version']]);
-  if (!words.length) return group('Districts', districts().map(d => row(to('district.html', { d }), d)).slice(0, 10));
+  if (!words.length) return `<div class="duo">${group('Districts', districts().map(d => row(to('district.html', { d }), d)))}</div>`;
   return group('Districts', districts().filter(d => has(d)).map(d => row(to('district.html', { d }), d, 'Roads, incidents, weather and contact numbers')))
     + group('Roads', D.roads.filter(r => has(r.name, r.district, r.detail)).sort((a, b) => has(b.name) - has(a.name)).map(r => row(to('roads.html', { q: r.name }), r.name, r.district, `<span class="st ${rs(r)}">${lb(r)}</span>`)))
     + group('Can I travel?', GB.RT.filter(r => has(r[0])).map(r => row(to('./', { route: r[0] }), r[0])))
